@@ -17,6 +17,7 @@ const byLanguage = {
   Dart: { platform: 'flutter', registry: 'pub.dev' },
 };
 const registryByTopic = { 'registry-nuget-cli': 'NuGet · CLI', 'registry-nuget-action': 'NuGet · Action' };
+const first = ['subscriptions', 'vault', 'fbr-invoicing', 'postgres-search', 'design-tokens', 'golden-grid', 'ng-problem-details'];
 // Repositories whose language says little about what they ship. Topics win over these.
 const overrides = {
   'design-tokens': { platform: 'tools', registry: 'NuGet · CLI' },
@@ -54,11 +55,14 @@ try {
       text: r.description ?? '',
       platform: platformTopic ? platformTopic.slice('platform-'.length) : base.platform,
       registry: registryTopic ? registryByTopic[registryTopic] : base.registry,
-      stars: r.stargazers_count,
-      pushed: r.pushed_at,
+      created: r.created_at,
     });
   }
-  packages.sort((a, b) => b.pushed.localeCompare(a.pushed));
+  // Flagship packages first, then the newest repositories. Only stable fields, so the hourly run sees a change only
+  // when a package is added, removed or renamed, or its description, platform or registry changes.
+  const rank = (p) => (first.includes(p.id) ? first.indexOf(p.id) : first.length);
+  packages.sort((a, b) => rank(a) - rank(b) || b.created.localeCompare(a.created));
+  for (const p of packages) delete p.created;
   if (packages.length === 0) throw new Error('no released packages found');
   writeFileSync('src/data/packages.json', JSON.stringify(packages, null, 2) + '\n');
   console.log(`packages: ${packages.length}`);
