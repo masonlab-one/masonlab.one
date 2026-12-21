@@ -1,0 +1,25 @@
+---
+import Icon from './Icon.astro';
+interface Props { host: string; label: string; slides: { src: string; caption: string }[]; autoplay?: boolean }
+const { host, label, slides, autoplay = false } = Astro.props;
+---
+<div data-slider data-autoplay={autoplay ? 'true' : 'false'} role="region" aria-roledescription="carousel" aria-label={`${label} screenshots`}>
+  <div class="ml-browser">
+    <div class="ml-browser-bar"><i></i><i></i><i></i><span>{host}</span></div>
+    <div class="ml-slider" style="border-radius: 0">
+      <div class="ml-track" data-track>
+        {slides.map((s, i) => (
+          <img src={s.src} alt={s.caption} width="1600" height="1000" loading={i === 0 ? 'eager' : 'lazy'} style="width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top" />
+        ))}
+      </div>
+    </div>
+  </div>
+  <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px">
+    <button class="ml-arrow" type="button" aria-label={`Previous ${label} screenshot`} data-prev><Icon name="left" size={20} /></button>
+    <span class="ml-small" style="text-align: center" data-caption aria-live="polite">{slides[0].caption}</span>
+    <button class="ml-arrow" type="button" aria-label={`Next ${label} screenshot`} data-next><Icon name="right" size={20} /></button>
+  </div>
+  <div class="ml-dots">
+    {slides.map((s, i) => <button class="ml-dot" type="button" aria-label={`Show slide ${i + 1}`} aria-current={i === 0 ? 'true' : 'false'} data-dot={i} data-caption-text={s.caption}></button>)}
+  </div>
+</div>

@@ -1,0 +1,106 @@
+[
+  {
+    "id": "subscriptions",
+    "text": "Subscription billing engine for .NET: state machine, prices, proration, invoices, manual billing, EF Core storage and Polar payments.",
+    "platform": "net",
+    "registry": "NuGet",
+    "stars": 0,
+    "pushed": "2026-12-16T20:33:31Z"
+  },
+  {
+    "id": "vault",
+    "text": "Vault and OpenBao database secrets for .NET: rotating credentials for Npgsql, SqlClient, MySqlConnector, Oracle and EF Core",
+    "platform": "net",
+    "registry": "NuGet",
+    "stars": 0,
+    "pushed": "2026-12-21T19:30:21Z"
+  },
+  {
+    "id": "fbr-invoicing",
+    "text": "",
+    "platform": "net",
+    "registry": "NuGet",
+    "stars": 0,
+    "pushed": "2026-12-15T23:34:26Z"
+  },
+  {
+    "id": "postgres-search",
+    "text": "EF Core search on PostgreSQL that finds Urdu and Arabic names however they were typed: letter variants, diacritics and digits folded, typo-tolerant, trigram + full-text GIN indexes.",
+    "platform": "net",
+    "registry": "NuGet",
+    "stars": 0,
+    "pushed": "2026-12-15T23:34:39Z"
+  },
+  {
+    "id": "design-tokens",
+    "text": "Generate CSS, Tailwind, C#, XAML and UI-library themes (Bootstrap, MUI, Fluent, MudBlazor and more) from W3C design tokens; fail CI on drift.",
+    "platform": "tools",
+    "registry": "NuGet \u00b7 CLI",
+    "stars": 0,
+    "pushed": "2026-12-16T20:25:02Z"
+  },
+  {
+    "id": "golden-grid",
+    "text": "Flutter golden tests as a matrix: every device, light and dark, LTR and RTL, in one image.",
+    "platform": "flutter",
+    "registry": "pub.dev",
+    "stars": 0,
+    "pushed": "2026-12-15T23:34:33Z"
+  },
+  {
+    "id": "ng-problem-details",
+    "text": "RFC 9457 problem details for Angular: one typed error for every failed HTTP call, field errors on your forms.",
+    "platform": "angular",
+    "registry": "npm",
+    "stars": 0,
+    "pushed": "2026-12-21T03:58:43Z"
+  },
+  {
+    "id": "globalization",
+    "text": "Culture and money helpers for .NET: composed CultureInfo, ISO 4217 minor units, lakh grouping, Urdu digits.",
+    "platform": "net",
+    "registry": "NuGet",
+    "stars": 0,
+    "pushed": "2026-12-15T23:34:31Z"
+  },
+  {
+    "id": "json-tagged-unions",
+    "text": "Opt-in type tags for C# 15 union types in System.Text.Json: tagged JSON, a source-generated converter and an analyzer.",
+    "platform": "net",
+    "registry": "NuGet",
+    "stars": 0,
+    "pushed": "2026-12-21T14:22:00Z"
+  },
+  {
+    "id": "test-shards",
+    "text": "Split .NET test classes across parallel CI jobs by past run time. A dotnet tool and a GitHub Action.",
+    "platform": "tools",
+    "registry": "NuGet \u00b7 Action",
+    "stars": 0,
+    "pushed": "2026-12-21T19:27:27Z"
+  },
+  {
+    "id": "commandline",
+    "text": "Small helpers for System.CommandLine 3: fluent With/Does, strict enum options, lists and key=value pairs, value rules, and Run with fixed exit codes. AOT-safe.",
+    "platform": "net",
+    "registry": "NuGet",
+    "stars": 0,
+    "pushed": "2026-12-16T00:12:11Z"
+  },
+  {
+    "id": "shared-kernel",
+    "text": "Base entity types and domain events for .NET apps and libraries: ids, audit, soft delete, aggregates.",
+    "platform": "net",
+    "registry": "NuGet",
+    "stars": 0,
+    "pushed": "2026-12-15T23:34:42Z"
+  },
+  {
+    "id": "standins",
+    "text": "Fail-fast guard for stand-in (fake) providers in .NET apps: refuse to start outside permissive environments unless explicitly allowed.",
+    "platform": "net",
+    "registry": "NuGet",
+    "stars": 0,
+    "pushed": "2026-12-15T23:34:43Z"
+  }
+]

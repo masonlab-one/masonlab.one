@@ -1,0 +1,34 @@
+---
+const cols = [
+  { title: 'Studio', links: [['Services', '/services/'], ['Work', '/work/'], ['About', '/about/'], ['Contact', '/about/#contact']] },
+  { title: 'Open source', links: [['Packages', '/open-source/'], ['Documentation', 'https://docs.masonlab.one'], ['GitHub', 'https://github.com/masonlab-one']] },
+  { title: 'Products', links: [['Games Club', 'https://gamesclub.one'], ['MasonLab Docs', 'https://docs.masonlab.one']] },
+];
+const year = new Date().getFullYear();
+---
+<footer class="ml-footer ml-dark">
+  <div class="ml-wrap" style="padding-block: 72px 32px; display: flex; flex-direction: column; gap: 48px">
+    <div style="display: flex; flex-wrap: wrap; gap: 48px; justify-content: space-between">
+      <div style="flex: 1 1 280px; max-width: 380px; display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; align-items: center; gap: 10px"><img src="/logo.png" alt="" width="38" height="38" /><span style="font-size: 21px; font-weight: 900; color: #fff">MasonLab</span></div>
+        <p class="ml-p">Software studio in Karachi, Pakistan. We design, build and run .NET, web and mobile software, and release the reusable parts as open source.</p>
+        <div style="display: flex; flex-direction: column; gap: 8px; font-size: 15px">
+          <a href="mailto:hello@masonlab.one">hello@masonlab.one</a>
+          <a href="https://wa.me/923323773111">WhatsApp +92 332 3773111</a>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: clamp(32px, 6vw, 72px)">
+        {cols.map((c) => (
+          <div style="display: flex; flex-direction: column; gap: 12px; font-size: 15px">
+            <span style="color: #fff; font-weight: 700; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase">{c.title}</span>
+            {c.links.map(([label, href]) => <a href={href}>{label}</a>)}
+          </div>
+        ))}
+      </div>
+    </div>
+    <div style="border-top: 1px solid #1E293B; padding-top: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #94A3B8">
+      <span>© {year} MasonLab. Karachi, Pakistan.</span>
+      <span>Open-source packages are MIT or Apache-2.0.</span>
+    </div>
+  </div>
+</footer>

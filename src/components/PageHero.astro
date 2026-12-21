@@ -1,0 +1,16 @@
+---
+interface Props { eyebrow: string }
+const { eyebrow } = Astro.props;
+---
+<section class="ml-hero ml-dark">
+  <div class="ml-glow" style="background: #3B82F6; top: -260px; right: -160px"></div>
+  <div class="ml-glow" style="background: #8B5CF6; bottom: -340px; left: -220px; opacity: 0.2"></div>
+  <div class="ml-wrap" style="padding-block: clamp(64px, 8vw, 104px)">
+    <div class="ml-stack" style="gap: 22px; max-width: 860px">
+      <span class="ml-eyebrow ml-in">{eyebrow}</span>
+      <h1 class="ml-h1 ml-in ml-d1" style="font-size: clamp(38px, 5.2vw, 60px)"><slot name="title" /></h1>
+      <p class="ml-lead ml-in ml-d2"><slot name="lead" /></p>
+      <slot />
+    </div>
+  </div>
+</section>

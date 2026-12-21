@@ -1,0 +1,112 @@
+---
+import '@fontsource/lato/400.css';
+import '@fontsource/lato/700.css';
+import '@fontsource/lato/900.css';
+import '../styles/masonlab.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props { title: string; description: string; active?: string }
+const { title, description, active } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL('/og.png', Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <meta name="theme-color" content="#0B1120" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MasonLab" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org', '@type': 'Organization', name: 'MasonLab', url: 'https://masonlab.one',
+      logo: 'https://masonlab.one/logo.png', email: 'hello@masonlab.one',
+      address: { '@type': 'PostalAddress', addressLocality: 'Karachi', addressCountry: 'PK' },
+      sameAs: ['https://github.com/masonlab-one'],
+    })} />
+  </head>
+  <body>
+    <div class="ml">
+      <a class="ml-skip" href="#main">Skip to content</a>
+      <Header active={active} />
+      <main id="main"><slot /></main>
+      <Footer />
+    </div>
+    <script>
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      // Mobile menu
+      const menuButton = document.querySelector<HTMLButtonElement>('[data-menu]');
+      const mobileNav = document.getElementById('ml-mobile');
+      if (menuButton && mobileNav) {
+        const setOpen = (open: boolean) => {
+          menuButton.setAttribute('aria-expanded', String(open));
+          mobileNav.dataset.open = String(open);
+        };
+        menuButton.addEventListener('click', () => setOpen(menuButton.getAttribute('aria-expanded') !== 'true'));
+        mobileNav.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) setOpen(false); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+      }
+
+      // Screenshot sliders
+      document.querySelectorAll<HTMLElement>('[data-slider]').forEach((root) => {
+        const track = root.querySelector<HTMLElement>('[data-track]');
+        const dots = [...root.querySelectorAll<HTMLButtonElement>('[data-dot]')];
+        const caption = root.querySelector<HTMLElement>('[data-caption]');
+        if (!track || dots.length === 0) return;
+        let index = 0;
+        let timer: number | undefined;
+        const show = (i: number) => {
+          index = (i + dots.length) % dots.length;
+          track.style.transform = `translateX(-${index * 100}%)`;
+          dots.forEach((d, j) => d.setAttribute('aria-current', String(j === index)));
+          if (caption) caption.textContent = dots[index].dataset.captionText ?? '';
+        };
+        const stop = () => { if (timer) window.clearInterval(timer); timer = undefined; };
+        const start = () => {
+          stop();
+          if (root.dataset.autoplay === 'true' && !reduced.matches) timer = window.setInterval(() => show(index + 1), 4500);
+        };
+        root.querySelector('[data-prev]')?.addEventListener('click', () => { show(index - 1); start(); });
+        root.querySelector('[data-next]')?.addEventListener('click', () => { show(index + 1); start(); });
+        dots.forEach((d, j) => d.addEventListener('click', () => { show(j); start(); }));
+        root.addEventListener('mouseenter', stop);
+        root.addEventListener('mouseleave', start);
+        root.addEventListener('focusin', stop);
+        root.addEventListener('focusout', start);
+        reduced.addEventListener('change', start);
+        start();
+      });
+
+      // Package filter
+      const filter = document.querySelector<HTMLElement>('[data-filter]');
+      if (filter) {
+        const buttons = [...filter.querySelectorAll<HTMLButtonElement>('button[data-platform]')];
+        const cards = [...document.querySelectorAll<HTMLElement>('[data-package]')];
+        const count = document.querySelector<HTMLElement>('[data-count]');
+        buttons.forEach((b) => b.addEventListener('click', () => {
+          const p = b.dataset.platform;
+          buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+          let shown = 0;
+          cards.forEach((c) => {
+            const on = p === 'all' || c.dataset.package === p;
+            c.hidden = !on;
+            if (on) shown++;
+          });
+          if (count) count.textContent = `${shown} ${shown === 1 ? 'package' : 'packages'}`;
+        }));
+      }
+    </script>
+  </body>
+</html>

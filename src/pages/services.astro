@@ -1,0 +1,113 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Check from '../components/Check.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Cta from '../components/Cta.astro';
+import { steps } from '../data/site';
+import type { IconName } from '../data/icons';
+
+const services: { n: string; title: string; icon: IconName; text: string; stack: string; items: string[] }[] = [
+  { n: '01', title: 'Software architecture', icon: 'arch', text: 'New systems designed to grow, and existing ones reviewed before they become hard to change.', stack: '.NET · .NET Aspire · Wolverine · RabbitMQ · OpenIddict', items: ['Architecture review with a written, step-by-step plan', 'Clean architecture, microservices or a modular monolith, chosen for your size', 'Multi-tenant SaaS: organizations, roles, permissions, subscriptions', 'Migration of legacy .NET Framework apps to modern .NET'] },
+  { n: '02', title: 'Web applications', icon: 'web', text: 'Admin portals, customer apps and public sites on a fast, typed API.', stack: 'ASP.NET Core · Angular · React · Next.js · Blazor', items: ['APIs with authentication, validation and clear error responses', 'Angular (NgRx, Nx), React and Blazor front ends', 'Reports, exports, dashboards and printable documents', 'Urdu and right-to-left support where you need it'] },
+  { n: '03', title: 'Mobile and desktop apps', icon: 'mobile', text: 'Apps that share one back end and one design with your web product.', stack: 'Flutter · React Native · .NET MAUI · WPF', items: ['Android and iOS apps from one code base', 'Windows desktop apps for offices and shop floors', 'Offline use with sync when the connection returns', 'Store release and update pipeline'] },
+  { n: '04', title: 'Cloud and DevOps', icon: 'cloud', text: 'Your apps running on Azure or on your own servers, with nothing left to chance.', stack: 'Azure · Linux · Docker · Kubernetes · Caddy · GitLab CI · GitHub Actions', items: ['Staging and production environments with HTTPS', 'CI/CD: build, tests, security scans, deploy, database backup before every migration', 'Secrets in Vault or OpenBao, encrypted off-site backups', 'Firewall, private admin access and monitoring'] },
+  { n: '05', title: 'Data and search', icon: 'data', text: 'Databases designed for the questions your business asks.', stack: 'MongoDB · PostgreSQL · SQL Server · Redis', items: ['Schema and index design for MongoDB and PostgreSQL', 'Search that finds Urdu and Arabic names however they were typed', 'Slow query fixes and performance tuning', 'Reporting and accounting data models'] },
+  { n: '06', title: 'Pakistan-ready software', icon: 'globe', text: 'Local rules and formats handled properly, not patched on later.', stack: 'Built on our open-source FBR, globalization and search packages', items: ['FBR digital invoicing integration, sandbox to production', 'PKR amounts, lakh and crore grouping, Urdu digits', 'Urdu interfaces with correct right-to-left layout', 'Pakistani holidays, phone numbers and CNIC validation'] },
+];
+
+const foundation: { title: string; text: string; icon: IconName }[] = [
+  { title: 'Sign-in and SSO', text: 'Accounts, sessions and single sign-on across web and mobile.', icon: 'shield' },
+  { title: 'Roles and permissions', text: 'Fine-grained access that the UI and API both respect.', icon: 'users' },
+  { title: 'Multi-tenancy', text: 'Organizations with their own users, data and settings.', icon: 'layers' },
+  { title: 'Billing', text: 'Plans, subscriptions and invoices from day one.', icon: 'calc' },
+  { title: 'Jobs and messaging', text: 'Background work and events that survive restarts.', icon: 'bolt' },
+  { title: 'CI/CD and backups', text: 'Tested, scanned deploys with a backup before every migration.', icon: 'git' },
+];
+
+const models = [
+  { tag: 'Most common', title: 'Build a product', text: 'From idea or old system to a running product, delivered in small releases.', items: ['Discovery and written plan', 'Design, build, test, deploy', 'Handover or ongoing support'] },
+  { tag: 'Short and focused', title: 'Architecture review', text: 'A clear look at an existing system and a plan to fix what slows you down.', items: ['Code, data and infrastructure review', 'Risks ranked by impact', 'Step-by-step remediation plan'] },
+  { tag: 'Ongoing', title: 'Run and support', text: 'We keep your systems patched, backed up, monitored and improving.', items: ['Updates and security patches', 'Monitoring, backups and restores', 'Small features every month'] },
+];
+---
+<Base title="Services · MasonLab" description="Software architecture, web, mobile and desktop apps, cloud and DevOps, data and search, and Pakistan-ready software, from one team." active="services">
+  <PageHero eyebrow="Services">
+    <Fragment slot="title">One team for the whole system: <span class="ml-grad">design, build, ship and run</span>.</Fragment>
+    <Fragment slot="lead">We work with businesses that need software they can rely on for years, not a demo. You talk directly to the architect who writes the code.</Fragment>
+    <div class="ml-row ml-in ml-d3" style="padding-top: 6px"><a class="ml-btn ml-btn-primary" href="/about/#contact">Start a project <span aria-hidden="true">→</span></a><a class="ml-btn ml-btn-ghost" href="#process">How we work</a></div>
+  </PageHero>
+
+  <section class="ml-sec">
+    <div class="ml-wrap ml-stack" style="gap: clamp(20px, 3vw, 28px)">
+      {services.map((s) => (
+        <div class="ml-card ml-reveal" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: clamp(24px, 4vw, 48px); padding: clamp(26px, 3.4vw, 44px)">
+          <div class="ml-stack" style="gap: 14px">
+            <div class="ml-row" style="gap: 14px"><span class="ml-icon"><Icon name={s.icon} /></span><span class="ml-mono ml-small" style="font-weight: 700; color: #2563EB">{s.n}</span></div>
+            <h2 class="ml-h3" style="font-size: clamp(22px, 2.2vw, 28px)">{s.title}</h2>
+            <p class="ml-p" style="font-size: 17px">{s.text}</p>
+            <span class="ml-small" style="padding-top: 4px">{s.stack}</span>
+          </div>
+          <div class="ml-stack" style="gap: 12px; background: #F8FAFC; border-radius: 12px; padding: clamp(20px, 2.4vw, 28px)">
+            <span class="ml-small" style="font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase">What you get</span>
+            {s.items.map((i) => <Check>{i}</Check>)}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="ml-sec ml-soft">
+    <div class="ml-wrap ml-split">
+      <div class="ml-stack ml-reveal" style="gap: 20px">
+        <span class="ml-eyebrow">Our foundation</span>
+        <h2 class="ml-h2">Your project starts on day 30, not day 1.</h2>
+        <p class="ml-lead">Every project starts from our own production-tested foundation: a .NET back end, an Angular web app and Flutter mobile apps that already share sign-in, roles and permissions, multi-tenancy, billing, background jobs and CI/CD.</p>
+        <p class="ml-p">The same foundation runs our own products, so every fix and improvement reaches your project too.</p>
+      </div>
+      <div class="ml-grid ml-g2 ml-reveal">
+        {foundation.map((f) => (
+          <div class="ml-card ml-card-hover ml-stack" style="gap: 10px; padding: 22px">
+            <span class="ml-icon" style="width: 40px; height: 40px"><Icon name={f.icon} /></span>
+            <strong style="font-size: 16px">{f.title}</strong>
+            <span class="ml-p" style="font-size: 14px">{f.text}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="ml-sec" id="process">
+    <div class="ml-wrap">
+      <SectionHead eyebrow="How we work" title="Problem first, code second." lead="Weeks of rework usually come from a problem that was never written down. We start there." />
+      <div class="ml-grid ml-g4">
+        {steps.map((st) => (
+          <div class="ml-card ml-card-hover ml-reveal ml-stack" style="gap: 12px">
+            <span style="font-size: 40px; font-weight: 900; line-height: 1; letter-spacing: -0.03em" class="ml-grad">{st.n}</span>
+            <h3 class="ml-h3">{st.title}</h3>
+            <p class="ml-p" style="font-size: 15px">{st.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="ml-sec ml-soft">
+    <div class="ml-wrap">
+      <SectionHead eyebrow="Ways to work with us" title="Pick the engagement that fits." />
+      <div class="ml-grid ml-g3">
+        {models.map((m) => (
+          <div class="ml-card ml-card-hover ml-reveal ml-stack" style="gap: 14px">
+            <span class="ml-badge ml-badge-blue" style="align-self: flex-start">{m.tag}</span>
+            <h3 class="ml-h3" style="font-size: 24px">{m.title}</h3>
+            <p class="ml-p">{m.text}</p>
+            {m.items.map((i) => <Check>{i}</Check>)}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Cta title="Not sure which of these you need?" lead="Describe the problem. We will tell you where the real work is, even if the answer is a smaller project than you expected." />
+</Base>

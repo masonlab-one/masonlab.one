@@ -1,0 +1,33 @@
+---
+import Icon from './Icon.astro';
+interface Props { active?: string }
+const { active } = Astro.props;
+const nav = [
+  { label: 'Services', href: '/services/', key: 'services' },
+  { label: 'Work', href: '/work/', key: 'work' },
+  { label: 'Open source', href: '/open-source/', key: 'oss' },
+  { label: 'About', href: '/about/', key: 'about' },
+];
+---
+<header class="ml-header">
+  <div class="ml-wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px">
+    <a href="/" aria-label="MasonLab home" style="display: flex; align-items: center; gap: 10px; color: var(--ml-text)">
+      <img src="/logo.png" alt="" width="38" height="38" />
+      <span style="font-size: 21px; font-weight: 900; letter-spacing: -0.02em">MasonLab</span>
+    </a>
+    <nav class="ml-nav" aria-label="Main">
+      {nav.map((n) => <a href={n.href} aria-current={n.key === active ? 'page' : undefined}>{n.label}</a>)}
+    </nav>
+    <div style="display: flex; align-items: center; gap: 10px">
+      <a class="ml-btn ml-btn-primary ml-header-cta" href="/about/#contact" style="min-height: 44px">Start a project</a>
+      <button class="ml-arrow ml-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="ml-mobile" data-menu><Icon name="menu" size={22} /></button>
+    </div>
+  </div>
+  <div class="ml-wrap">
+    <nav class="ml-mobile" id="ml-mobile" aria-label="Mobile" data-open="false">
+      {nav.map((n) => <a href={n.href} aria-current={n.key === active ? 'page' : undefined}>{n.label}</a>)}
+      <a href="/about/#contact">Contact</a>
+      <a class="ml-btn ml-btn-primary" href="/about/#contact" style="margin-top: 8px; color: #fff">Start a project</a>
+    </nav>
+  </div>
+</header>
