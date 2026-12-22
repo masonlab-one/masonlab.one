@@ -1,0 +1,141 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import { contact } from '../data/site';
+import type { IconName } from '../data/icons';
+
+const values: { title: string; text: string; icon: IconName }[] = [
+  { title: 'Plan before code', text: 'A written problem and a reviewed plan save more time than any framework.', icon: 'book' },
+  { title: 'Run what we build', text: 'Monitoring, backups and secrets are part of the work, not an afterthought.', icon: 'shield' },
+  { title: 'Share what we reuse', text: 'Useful parts become open-source packages, and we fix the tools we depend on.', icon: 'git' },
+];
+
+const stack = [
+  { title: 'Back end', items: ['C#', 'ASP.NET Core', '.NET Aspire', 'EF Core', 'Wolverine', 'SignalR', 'OpenIddict', 'Hangfire'] },
+  { title: 'Front end and mobile', items: ['Angular', 'React', 'Next.js', 'Blazor', 'Flutter', 'React Native', '.NET MAUI', 'WPF'] },
+  { title: 'Data and messaging', items: ['MongoDB', 'PostgreSQL', 'SQL Server', 'Redis', 'RabbitMQ'] },
+  { title: 'Cloud and DevOps', items: ['Azure', 'Linux', 'Docker', 'Kubernetes', 'Caddy', 'GitLab CI', 'GitHub Actions', 'OpenBao'] },
+];
+
+const channels: { icon: IconName; label: string; text: string; href?: string }[] = [
+  { icon: 'mail', label: 'Email', text: contact.email, href: `mailto:${contact.email}` },
+  { icon: 'chat', label: 'WhatsApp', text: contact.whatsappLabel, href: contact.whatsapp },
+  { icon: 'pin', label: 'Location', text: 'Karachi, Pakistan. We work with clients anywhere.' },
+  { icon: 'git', label: 'GitHub', text: 'github.com/masonlab-one', href: contact.github },
+];
+
+const needs = ['A new system or app', 'An architecture review', 'Cloud, DevOps or hosting', 'FBR invoicing integration', 'Help with one of our packages', 'Something else'];
+---
+<Base title="About and contact · MasonLab" description="MasonLab is a software studio in Karachi, Pakistan, founded by software architect Ahmer Sohail. Email hello@masonlab.one or WhatsApp +92 332 3773111." active="about">
+  <PageHero eyebrow="About">
+    <Fragment slot="title">One roof for <span class="ml-grad">everything we build</span>.</Fragment>
+    <Fragment slot="lead">MasonLab was founded by Ahmer Sohail, a software architect in Karachi who has built .NET products since 2016. Client systems, our own products and our open-source packages all live here.</Fragment>
+  </PageHero>
+
+  <section class="ml-sec">
+    <div class="ml-wrap ml-split">
+      <div class="ml-stack ml-reveal" style="gap: 18px">
+        <span class="ml-eyebrow">Why MasonLab</span>
+        <h2 class="ml-h2">A mason builds to last. A lab tries new ideas.</h2>
+        <p class="ml-p" style="font-size: 17px">That is the studio in two words. We build business software the careful way, one solid block at a time, and we keep experimenting: new products, new packages and better ways to run them.</p>
+        <p class="ml-p" style="font-size: 17px">We run our own production servers, so we design for the night something breaks: tests before every release, backups before every migration, secrets out of the code, and documentation someone else can follow.</p>
+      </div>
+      <div class="ml-hero ml-dark ml-reveal" style="border-radius: 20px; min-height: 380px; display: grid; place-items: center">
+        <div class="ml-glow" style="background: #3B82F6; top: -200px; right: -160px; opacity: 0.4"></div>
+        <img src="/logo.png" alt="MasonLab logo" class="ml-float" width="280" height="280" style="position: relative; width: 60%; max-width: 280px; height: auto" />
+      </div>
+    </div>
+  </section>
+
+  <section class="ml-sec ml-soft">
+    <div class="ml-wrap">
+      <SectionHead eyebrow="What we believe" title="Software should be boring to run." />
+      <div class="ml-grid ml-g3">
+        {values.map((v) => (
+          <div class="ml-card ml-card-hover ml-reveal ml-stack" style="gap: 12px">
+            <span class="ml-icon"><Icon name={v.icon} /></span>
+            <h3 class="ml-h3">{v.title}</h3>
+            <p class="ml-p">{v.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="ml-sec">
+    <div class="ml-wrap">
+      <SectionHead eyebrow="Stack" title="The tools we know deeply." />
+      <div class="ml-grid ml-g2 ml-reveal" style="gap: 28px 48px">
+        {stack.map((g) => (
+          <div class="ml-stack" style="gap: 10px"><strong style="font-size: 15px">{g.title}</strong><div class="ml-row" style="gap: 8px">{g.items.map((x) => <span class="ml-badge">{x}</span>)}</div></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="ml-sec ml-soft">
+    <div class="ml-wrap ml-split" style="align-items: start">
+      <div class="ml-stack ml-reveal" style="gap: 20px">
+        <span class="ml-eyebrow">Contact</span>
+        <h2 class="ml-h2">Start with the problem, not the proposal.</h2>
+        <p class="ml-lead">Tell us what the system has to do and what you run today. We reply by email with what we would build first and why.</p>
+        <div class="ml-stack" style="gap: 18px; padding-top: 8px">
+          {channels.map((c) => (
+            <div class="ml-row" style="gap: 14px; flex-wrap: nowrap">
+              <span class="ml-icon" style="width: 44px; height: 44px"><Icon name={c.icon} size={20} /></span>
+              <div style="display: flex; flex-direction: column"><span class="ml-small" style="font-weight: 700">{c.label}</span>{c.href ? <a href={c.href} style="font-size: 16px">{c.text}</a> : <span style="font-size: 16px">{c.text}</span>}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <form class="ml-card ml-reveal ml-stack" method="post" action="/contact.php" data-contact style="gap: 18px; padding: clamp(24px, 3vw, 36px); box-shadow: 0 30px 60px -30px rgba(15,23,42,.3)">
+        <div role="status" aria-live="polite" data-status hidden></div>
+        <div class="ml-grid ml-g2" style="gap: 18px">
+          <label class="ml-field">Your name<input class="ml-input" type="text" name="name" autocomplete="name" required maxlength="120" /></label>
+          <label class="ml-field">Email<input class="ml-input" type="email" name="email" autocomplete="email" required maxlength="200" /></label>
+        </div>
+        <label class="ml-field">Company<input class="ml-input" type="text" name="company" autocomplete="organization" maxlength="160" /></label>
+        <label class="ml-field">What do you need?<select class="ml-input" name="need">{needs.map((n) => <option>{n}</option>)}</select></label>
+        <label class="ml-field">Tell us about it<textarea class="ml-input" name="message" rows="5" required maxlength="5000"></textarea></label>
+        <label class="ml-hp" aria-hidden="true">Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+        <input type="hidden" name="started" value="" data-started />
+        <button class="ml-btn ml-btn-primary" type="submit" style="align-self: flex-start">Send message <span aria-hidden="true">→</span></button>
+      </form>
+    </div>
+  </section>
+  <div style="height: clamp(40px, 6vw, 80px)"></div>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact]');
+  if (form) {
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const started = form.querySelector<HTMLInputElement>('[data-started]')!;
+    started.value = String(Date.now());
+    const say = (ok: boolean, text: string) => {
+      status.hidden = false;
+      status.className = `ml-alert ${ok ? 'ml-alert-ok' : 'ml-alert-err'}`;
+      status.textContent = text;
+    };
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+      button.disabled = true;
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) throw new Error(data.error || 'failed');
+        form.reset();
+        started.value = String(Date.now());
+        say(true, 'Thanks. We will reply by email soon.');
+      } catch (err) {
+        const msg = err instanceof Error && err.message !== 'failed' ? err.message : 'Your message could not be sent.';
+        say(false, `${msg} Please email hello@masonlab.one or message us on WhatsApp.`);
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
+</script>

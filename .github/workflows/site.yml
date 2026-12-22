@@ -1,0 +1,90 @@
+name: site
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # Hourly, to pick up new package repositories and releases in the GitHub organization. It only builds and uploads
+  # when something changed since the live site was built (see the fingerprint step).
+  schedule:
+    - cron: '47 * * * *'
+  workflow_dispatch:
+  # A package repository can trigger a refresh right away (POST /repos/masonlab-one/masonlab.one/dispatches).
+  repository_dispatch:
+    types: [packages-updated, release-published]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.event_name == 'pull_request' && github.ref || 'deploy' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.fingerprint.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Refresh the package list from the GitHub organization
+        run: npm run packages
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Compare with the live site
+        id: fingerprint
+        env:
+          EVENT: ${{ github.event_name }}
+          COMMIT: ${{ github.sha }}
+        run: |
+          node scripts/fingerprint.mjs "$COMMIT" > public/build-fingerprint.txt
+          live=$(curl -fsSL --max-time 20 https://masonlab.one/build-fingerprint.txt || true)
+          if [ "$EVENT" != pull_request ] && [ "$EVENT" != push ] && [ "$live" = "$(cat public/build-fingerprint.txt)" ]; then
+            echo "Nothing changed since the live site was built; skipping the build."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.fingerprint.outputs.changed == 'true'
+        run: npx astro check
+      - if: steps.fingerprint.outputs.changed == 'true'
+        run: npm run build
+      - if: steps.fingerprint.outputs.changed == 'true'
+        name: Check the contact form handler
+        run: php -l dist/contact.php
+      - if: github.event_name != 'pull_request' && steps.fingerprint.outputs.changed == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: dist
+          include-hidden-files: true
+          retention-days: 7
+
+  # Uploads the built site to Hostinger over FTPS. Only changed files are sent (the action keeps a state file on the
+  # server). Needs the `hostinger` environment with secrets FTP_SERVER, FTP_USERNAME and FTP_PASSWORD, and variable
+  # FTP_SERVER_DIR (for example `public_html/`).
+  # Skipped until FTP_SERVER_DIR is set, so nothing reaches the live site before the hosting is ready.
+  deploy:
+    if: github.event_name != 'pull_request' && needs.site.outputs.changed == 'true' && vars.FTP_SERVER_DIR != ''
+    needs: site
+    runs-on: ubuntu-latest
+    environment:
+      name: hostinger
+      url: https://masonlab.one
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: dist
+      - uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./dist/
+          server-dir: ${{ vars.FTP_SERVER_DIR }}

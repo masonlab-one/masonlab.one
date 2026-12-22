@@ -1,0 +1,16 @@
+---
+interface Props { title: string; lead: string }
+const { title, lead } = Astro.props;
+---
+<section class="ml-sec-sm">
+  <div class="ml-wrap">
+    <div class="ml-hero ml-dark ml-reveal" style="border-radius: 20px">
+      <div class="ml-glow" style="background: #2563EB; top: -280px; left: 30%; opacity: 0.35"></div>
+      <div style="position: relative; padding: clamp(36px, 6vw, 72px); display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: space-between">
+        <div class="ml-stack" style="max-width: 640px"><h2 class="ml-h2">{title}</h2><p class="ml-lead">{lead}</p></div>
+        <div class="ml-row"><a class="ml-btn ml-btn-primary" href="/about/#contact">Start a project <span aria-hidden="true">→</span></a><a class="ml-btn ml-btn-ghost" href="https://wa.me/923323773111">WhatsApp us</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+<div style="height: clamp(40px, 6vw, 80px)"></div>

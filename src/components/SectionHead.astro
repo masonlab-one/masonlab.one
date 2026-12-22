@@ -1,0 +1,12 @@
+---
+interface Props { eyebrow: string; title: string; lead?: string }
+const { eyebrow, title, lead } = Astro.props;
+---
+<div class="ml-head">
+  <div class="ml-stack" style="max-width: 720px">
+    <span class="ml-eyebrow">{eyebrow}</span>
+    <h2 class="ml-h2">{title}</h2>
+    {lead && <p class="ml-lead">{lead}</p>}
+  </div>
+  <slot />
+</div>

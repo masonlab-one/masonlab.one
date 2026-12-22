@@ -1,0 +1,195 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Check from '../components/Check.astro';
+import SectionHead from '../components/SectionHead.astro';
+import BrowserSlider from '../components/BrowserSlider.astro';
+import Cta from '../components/Cta.astro';
+import { gamesClubSlides, steps, packageCount } from '../data/site';
+import type { IconName } from '../data/icons';
+
+const stack = ['C#', '.NET 10', 'ASP.NET Core', '.NET Aspire', 'EF Core', 'Angular', 'React', 'Next.js', 'Blazor', 'Flutter', 'React Native', '.NET MAUI', 'MongoDB', 'PostgreSQL', 'SQL Server', 'Redis', 'RabbitMQ', 'Azure', 'Docker', 'Kubernetes', 'GitLab CI', 'GitHub Actions', 'OpenBao'];
+
+const stats = [
+  { n: '10 years', t: 'building .NET products, since 2016' },
+  { n: '7', t: 'products and business systems in use' },
+  { n: String(packageCount), t: 'open-source packages released' },
+  { n: '15+', t: 'upstream projects contributed to' },
+];
+
+const services: { title: string; text: string; icon: IconName }[] = [
+  { title: 'Software architecture', text: 'Clean architecture, microservices, CQRS and multi-tenant SaaS on .NET, designed to change safely for years.', icon: 'arch' },
+  { title: 'Web applications', text: 'Admin portals and customer apps in Angular, React and Blazor, on fast ASP.NET Core APIs.', icon: 'web' },
+  { title: 'Mobile and desktop apps', text: 'Flutter, React Native, .NET MAUI and WPF apps that share one back end with the web.', icon: 'mobile' },
+  { title: 'Cloud and DevOps', text: 'Azure or your own Linux servers: Docker, CI/CD, backups, secrets and monitoring, set up and handed over.', icon: 'cloud' },
+  { title: 'Data and search', text: 'MongoDB and PostgreSQL design, from schema to search, reporting and performance tuning.', icon: 'data' },
+  { title: 'Pakistan-ready software', text: 'FBR digital invoicing, PKR and lakh formatting, Urdu search and right-to-left interfaces built in.', icon: 'globe' },
+];
+
+const foundation = ['Sign-in and single sign-on', 'Roles and permissions', 'Organizations and multi-tenancy', 'Subscriptions and billing', 'Background jobs and messaging', 'Audit trail and soft delete', 'Light and dark themes, Urdu', 'CI/CD, backups and monitoring'];
+
+const layers: { title: string; text: string; icon: IconName }[] = [
+  { title: '.NET back end', text: 'ASP.NET Core APIs on .NET Aspire, clean architecture, EF Core, tested end to end.', icon: 'layers' },
+  { title: 'Angular web app', text: 'Admin and customer portals with a shared design system and typed API clients.', icon: 'web' },
+  { title: 'Flutter mobile apps', text: 'Android and iOS apps on the same sign-in, permissions and design tokens.', icon: 'mobile' },
+];
+
+const featured = [
+  { id: 'subscriptions', reg: 'NuGet', text: 'Subscription billing engine for .NET: plans, proration, invoices and payments.' },
+  { id: 'vault', reg: 'NuGet', text: 'Rotating Vault and OpenBao database credentials for .NET and EF Core.' },
+  { id: 'fbr-invoicing', reg: 'NuGet', text: 'FBR digital invoicing for Pakistan, from sandbox to production.' },
+  { id: 'postgres-search', reg: 'NuGet', text: 'EF Core search that finds Urdu and Arabic names however they were typed.' },
+  { id: 'design-tokens', reg: 'NuGet · CLI', text: 'Themes for CSS, Tailwind, C# and XAML from W3C design tokens.' },
+  { id: 'golden-grid', reg: 'pub.dev', text: 'Flutter golden tests as a device, theme and direction matrix.' },
+];
+---
+<Base title="MasonLab · Software studio in Karachi" description="MasonLab designs, builds and runs business systems, web and mobile apps, and the cloud they live on. .NET, Angular and Flutter, from Karachi, Pakistan." active="home">
+  <section class="ml-hero ml-dark">
+    <div class="ml-glow" style="background: #3B82F6; top: -220px; right: -120px"></div>
+    <div class="ml-glow" style="background: #8B5CF6; bottom: -300px; left: -200px; opacity: 0.22"></div>
+    <div class="ml-wrap ml-split" style="padding-block: clamp(64px, 9vw, 120px)">
+      <div class="ml-stack" style="gap: 26px">
+        <span class="ml-eyebrow ml-in">Software studio · Karachi, Pakistan</span>
+        <h1 class="ml-h1 ml-in ml-d1">Software that holds up in <span class="ml-grad">production</span>.</h1>
+        <p class="ml-lead ml-in ml-d2">MasonLab designs, builds and runs business systems, web and mobile apps, and the cloud they live on. Everything we build is under one roof, including our own products and open-source packages.</p>
+        <div class="ml-row ml-in ml-d3" style="padding-top: 6px">
+          <a class="ml-btn ml-btn-primary" href="/about/#contact">Start a project <span aria-hidden="true">→</span></a>
+          <a class="ml-btn ml-btn-ghost" href="/work/">See our work</a>
+        </div>
+        <div class="ml-row ml-in ml-d4" style="gap: 22px; padding-top: 10px; font-size: 14px; color: #94A3B8">
+          {['Architecture to deployment', '.NET, Angular, Flutter', 'Pakistan-ready'].map((t) => (
+            <span style="display: flex; align-items: center; gap: 8px"><span style="color: #A3E635; display: flex"><Icon name="check" size={18} stroke={2.6} /></span>{t}</span>
+          ))}
+        </div>
+      </div>
+      <div class="ml-in ml-d2" style="position: relative; min-height: 440px">
+        <div class="ml-browser ml-float" style="position: absolute; top: 0; left: 0; width: 88%">
+          <div class="ml-browser-bar"><i></i><i></i><i></i><span>docs.masonlab.one</span></div>
+          <img src="/img/docs-pkg.jpg" alt="MasonLab documentation for the subscriptions package" width="1600" height="1000" fetchpriority="high" style="width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top" />
+        </div>
+        <div class="ml-phone ml-float-2" style="position: absolute; right: 0; top: 70px; width: 38%; max-width: 210px">
+          <img src="/img/gc-daily-phone.jpg" alt="Games Club daily puzzle on a phone" style="width: 100%" />
+        </div>
+        <div class="ml-code ml-float" style="position: absolute; left: 6%; bottom: 0; width: 74%; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 30px 60px -20px rgba(0,0,0,.6)"><b>$</b> dotnet add package MasonLab.Subscriptions</div>
+      </div>
+    </div>
+    <div style="position: relative; border-top: 1px solid #1E293B; padding-block: 22px">
+      <div class="ml-marquee" aria-label="Technologies we use">
+        <div class="ml-marquee-track">
+          {[...stack, ...stack].map((s, i) => (
+            <span class="ml-badge" aria-hidden={i >= stack.length ? 'true' : undefined} style="font-size: 15px; padding: 9px 16px; background: #111A2E; color: #CBD5E1; border: 1px solid #1E293B">{s}</span>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ml-sec-sm" style="border-bottom: 1px solid #E2E8F0">
+    <div class="ml-wrap ml-grid ml-g4">
+      {stats.map((s) => (
+        <div class="ml-reveal" style="display: flex; flex-direction: column; gap: 4px; padding-left: 18px; border-left: 2px solid #DBE6FD">
+          <span style="font-size: clamp(34px, 4vw, 46px); font-weight: 900; letter-spacing: -0.03em; color: #0F172A">{s.n}</span>
+          <span class="ml-p" style="font-size: 15px">{s.t}</span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="ml-sec ml-soft">
+    <div class="ml-wrap">
+      <SectionHead eyebrow="What we do" title="From the first architecture sketch to the server it runs on.">
+        <a class="ml-link" href="/services/">All services <span aria-hidden="true">→</span></a>
+      </SectionHead>
+      <div class="ml-grid ml-g3">
+        {services.map((s) => (
+          <a class="ml-card ml-card-hover ml-reveal" href="/services/" style="display: flex; flex-direction: column; gap: 14px; color: #0F172A">
+            <span class="ml-icon"><Icon name={s.icon} /></span>
+            <h3 class="ml-h3">{s.title}</h3>
+            <p class="ml-p">{s.text}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="ml-sec">
+    <div class="ml-wrap">
+      <SectionHead eyebrow="Our products" title="Built by us, run by us, used every day.">
+        <a class="ml-link" href="/work/">All work <span aria-hidden="true">→</span></a>
+      </SectionHead>
+      <div class="ml-split" style="align-items: start">
+        <div class="ml-reveal"><BrowserSlider host="gamesclub.one" label="Games Club" slides={gamesClubSlides} autoplay /></div>
+        <div class="ml-stack ml-reveal" style="gap: 20px">
+          <div class="ml-row" style="gap: 14px"><img src="/img/gc-icon.png" alt="" width="56" height="56" style="border-radius: 14px" /><div><h3 class="ml-h3" style="font-size: 28px">Games Club</h3><span class="ml-small">gamesclub.one · live</span></div></div>
+          <p class="ml-p" style="font-size: 18px">Puzzles and board games with friends: a daily challenge, weekly tournaments, leaderboards and clubs. Free to play, no stakes, on any phone or desktop, in English and Urdu.</p>
+          <div class="ml-stack" style="gap: 10px">
+            <Check>Daily puzzle with moves and time goals</Check>
+            <Check>Tournaments, events, leaderboards and clubs</Check>
+            <Check>Light and dark themes, right-to-left Urdu</Check>
+          </div>
+          <div class="ml-row">{['.NET', 'Angular', 'PostgreSQL', 'PWA'].map((b) => <span class="ml-badge">{b}</span>)}</div>
+          <div class="ml-row" style="padding-top: 4px"><a class="ml-btn ml-btn-primary" href="https://gamesclub.one">Play at gamesclub.one <span aria-hidden="true">→</span></a></div>
+          <div class="ml-card" style="display: flex; gap: 16px; align-items: center; background: #F8FAFC; border-style: dashed; margin-top: 8px">
+            <span class="ml-icon" style="background: #ECFCCB; color: #3F6212"><Icon name="calc" /></span>
+            <div style="flex: 1"><div class="ml-row" style="gap: 10px"><strong style="font-size: 17px">MasonLab Accounting</strong><span class="ml-badge ml-badge-lime">Coming soon</span></div><p class="ml-p" style="font-size: 15px; margin-top: 4px">A complete accounting solution for businesses.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ml-sec ml-soft">
+    <div class="ml-wrap ml-split">
+      <div class="ml-stack ml-reveal" style="gap: 20px">
+        <span class="ml-eyebrow">Our foundation</span>
+        <h2 class="ml-h2">Your project starts on day 30, not day 1.</h2>
+        <p class="ml-lead">Every project starts from our own production-tested foundation: a .NET back end, an Angular web app and Flutter mobile apps that already work together. Your budget goes on what makes your product different.</p>
+        <div class="ml-grid ml-g2" style="gap: 12px 24px; padding-top: 6px">
+          {foundation.map((f) => <Check>{f}</Check>)}
+        </div>
+      </div>
+      <div class="ml-stack ml-reveal" style="gap: 14px">
+        {layers.map((l) => (
+          <div class="ml-card ml-card-hover" style="display: flex; gap: 18px; align-items: flex-start">
+            <span class="ml-icon"><Icon name={l.icon} /></span>
+            <div class="ml-stack" style="gap: 6px"><h3 class="ml-h3">{l.title}</h3><p class="ml-p" style="font-size: 15px">{l.text}</p></div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="ml-sec ml-dark" style="position: relative; overflow: hidden">
+    <div class="ml-glow" style="background: #06B6D4; top: -260px; right: -200px; opacity: 0.18"></div>
+    <div class="ml-wrap" style="position: relative">
+      <SectionHead eyebrow="Open source" title="The parts we reuse, we give away." lead="Billing, secrets, search, invoicing and testing pieces from our own products, free under MIT or Apache-2.0, each with step-by-step docs.">
+        <div class="ml-row"><a class="ml-btn ml-btn-light" href="/open-source/">Browse {packageCount} packages</a><a class="ml-btn ml-btn-ghost" href="https://docs.masonlab.one">Read the docs</a></div>
+      </SectionHead>
+      <div class="ml-grid ml-g3">
+        {featured.map((k) => (
+          <a class="ml-card ml-card-hover ml-reveal" href={`https://docs.masonlab.one/packages/${k.id}/`} style="display: flex; flex-direction: column; gap: 10px; color: #ffffff">
+            <div style="display: flex; justify-content: space-between; gap: 10px; align-items: center"><span class="ml-mono" style="font-size: 16px; font-weight: 700">{k.id}</span><span class="ml-badge">{k.reg}</span></div>
+            <p class="ml-p" style="font-size: 15px">{k.text}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="ml-sec">
+    <div class="ml-wrap">
+      <SectionHead eyebrow="How we work" title="Problem first, code second." />
+      <div class="ml-grid ml-g4">
+        {steps.map((st) => (
+          <div class="ml-reveal ml-stack" style="gap: 12px; padding-top: 22px; border-top: 2px solid #E2E8F0">
+            <span class="ml-mono" style="font-size: 14px; font-weight: 700; color: #2563EB">{st.n}</span>
+            <h3 class="ml-h3">{st.title}</h3>
+            <p class="ml-p" style="font-size: 15px">{st.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Cta title="Have a system to build, fix or move to the cloud?" lead="Tell us what it has to do and what it runs on today. We reply with what we would build first and why." />
+</Base>

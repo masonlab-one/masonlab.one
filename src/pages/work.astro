@@ -1,0 +1,110 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Check from '../components/Check.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import BrowserSlider from '../components/BrowserSlider.astro';
+import Cta from '../components/Cta.astro';
+import { gamesClubSlides, docsSlides } from '../data/site';
+import type { IconName } from '../data/icons';
+
+const phones = [
+  { src: '/img/gc-home-phone.jpg', alt: 'Games Club home on a phone, light theme' },
+  { src: '/img/gc-daily-phone.jpg', alt: 'Daily puzzle on a phone' },
+  { src: '/img/gc-diamond-phone.jpg', alt: 'Diamond puzzle with its target' },
+  { src: '/img/gc-home-phone-dark.jpg', alt: 'Games Club home, dark theme' },
+];
+
+const clients: { kind: string; name: string; text: string; stack: string; href?: string; icon: IconName }[] = [
+  { kind: 'Accounting', name: 'Jamia Yahya Madni Accounts', text: 'Vouchers, banking, reports and a full audit trail for an education trust.', stack: '.NET · Blazor · PostgreSQL', icon: 'calc' },
+  { kind: 'School admin', name: 'Jamia Yahya Madni Admin', text: 'Admissions, students, attendance, exams, timetables and the library in one system.', stack: '.NET · Blazor · PostgreSQL', icon: 'users' },
+  { kind: 'Website', name: 'Jamia Yahya Madni', text: 'The public website of the school.', stack: 'Web', href: 'https://jamiayahyamadni.com', icon: 'globe' },
+  { kind: 'Manufacturing ERP', name: 'Atom Point Dynamics', text: 'Production, inventory, contracts, purchases, sales and accounting for a manufacturer.', stack: '.NET · Blazor · PostgreSQL', icon: 'layers' },
+  { kind: 'Trading ERP', name: 'Nakheel Ul Madinah', text: 'Inventory, purchases, sales and accounting for a trading business.', stack: '.NET · Blazor · PostgreSQL', icon: 'data' },
+  { kind: 'Website', name: 'GAITECH PRO', text: 'Company website for an engineering firm.', stack: 'Next.js · React', href: 'https://gaitechpro.com', icon: 'web' },
+];
+---
+<Base title="Work · MasonLab" description="Games Club, MasonLab Docs and the business systems we built and run for schools, manufacturers and traders." active="work">
+  <PageHero eyebrow="Work">
+    <Fragment slot="title">Products and systems people <span class="ml-grad">use every day</span>.</Fragment>
+    <Fragment slot="lead">Our own products, and the business systems we built and run for schools, manufacturers and traders.</Fragment>
+  </PageHero>
+
+  <section class="ml-sec">
+    <div class="ml-wrap">
+      <SectionHead eyebrow="Our products" title="Built by us, run by us." />
+      <div class="ml-split" style="align-items: start">
+        <div class="ml-reveal"><BrowserSlider host="gamesclub.one" label="Games Club" slides={gamesClubSlides} autoplay /></div>
+        <div class="ml-stack ml-reveal" style="gap: 20px">
+          <div class="ml-row" style="gap: 14px"><img src="/img/gc-icon.png" alt="" width="60" height="60" style="border-radius: 16px" /><div><h3 class="ml-h3" style="font-size: 30px">Games Club</h3><span class="ml-badge ml-badge-lime" style="margin-top: 6px">Live</span></div></div>
+          <p class="ml-p" style="font-size: 18px">Puzzles and board games with friends: a daily challenge, weekly tournaments, leaderboards and clubs. Free to play, no stakes, no betting. It runs as an installable web app on any phone or desktop, in English and Urdu.</p>
+          <div class="ml-stack" style="gap: 10px">
+            <Check>Daily puzzle with move and time goals, and stars to earn</Check>
+            <Check>Tournaments, events, leaderboards, friends and clubs</Check>
+            <Check>Admin console for catalogue, tournaments and limits</Check>
+            <Check>Light and dark themes, right-to-left Urdu, works offline</Check>
+          </div>
+          <div class="ml-row">{['.NET', 'Angular', 'PostgreSQL', 'PWA'].map((b) => <span class="ml-badge">{b}</span>)}</div>
+          <div class="ml-row" style="padding-top: 4px"><a class="ml-btn ml-btn-primary" href="https://gamesclub.one">Play at gamesclub.one <span aria-hidden="true">→</span></a></div>
+        </div>
+      </div>
+      <div class="ml-grid ml-g4" style="margin-top: clamp(48px, 6vw, 80px); gap: clamp(16px, 3vw, 40px); padding: clamp(24px, 4vw, 56px); background: #F1F5F9; border-radius: 20px">
+        {phones.map((p, n) => (
+          <div class={`ml-phone ${n % 2 === 0 ? 'ml-float' : 'ml-float-2'} ml-reveal`} style="width: 100%"><img src={p.src} alt={p.alt} loading="lazy" style="width: 100%" /></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="ml-sec ml-soft">
+    <div class="ml-wrap ml-split" style="align-items: start">
+      <div class="ml-stack ml-reveal" style="gap: 20px">
+        <div class="ml-row" style="gap: 14px"><img src="/logo.png" alt="" width="60" height="60" /><div><h3 class="ml-h3" style="font-size: 30px">MasonLab Docs</h3><span class="ml-badge ml-badge-lime" style="margin-top: 6px">Live</span></div></div>
+        <p class="ml-p" style="font-size: 18px">The documentation site for all our open-source packages. It builds itself from our GitHub organization every hour, so a new package appears the day it is released.</p>
+        <div class="ml-stack" style="gap: 10px">
+          <Check>Get started, guides, reference and troubleshooting for every package</Check>
+          <Check>Full, compiled code examples and flow diagrams</Check>
+          <Check>Search, light and dark themes, and app downloads where a package ships one</Check>
+        </div>
+        <div class="ml-row">{['Astro', 'GitHub Actions', 'GitHub Pages'].map((b) => <span class="ml-badge">{b}</span>)}</div>
+        <div class="ml-row" style="padding-top: 4px"><a class="ml-btn ml-btn-primary" href="https://docs.masonlab.one">Open docs.masonlab.one <span aria-hidden="true">→</span></a></div>
+      </div>
+      <div class="ml-reveal"><BrowserSlider host="docs.masonlab.one" label="documentation" slides={docsSlides} /></div>
+    </div>
+  </section>
+
+  <section class="ml-sec-sm">
+    <div class="ml-wrap">
+      <div class="ml-card ml-reveal" style="display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: space-between; border-style: dashed; border-width: 2px; padding: clamp(26px, 4vw, 48px)">
+        <div class="ml-row" style="gap: 22px; flex: 1 1 520px; align-items: flex-start">
+          <span class="ml-icon" style="width: 64px; height: 64px; border-radius: 16px; background: #ECFCCB; color: #3F6212"><Icon name="calc" size={30} /></span>
+          <div class="ml-stack" style="gap: 10px; flex: 1 1 320px">
+            <div class="ml-row" style="gap: 12px"><h3 class="ml-h3" style="font-size: 28px">MasonLab Accounting</h3><span class="ml-badge ml-badge-lime">Coming soon</span></div>
+            <p class="ml-p" style="font-size: 17px">A complete accounting solution for businesses: chart of accounts, vouchers, banking, receivables and payables, financial reports and a full audit trail.</p>
+          </div>
+        </div>
+        <a class="ml-btn ml-btn-ghost" href="/about/#contact">Ask for early access</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ml-sec">
+    <div class="ml-wrap">
+      <SectionHead eyebrow="Client systems" title="Built for our clients, run by us." lead="Most of these are private business systems, so we describe them rather than link them." />
+      <div class="ml-grid ml-g3">
+        {clients.map((c) => (
+          <div class="ml-card ml-card-hover ml-reveal ml-stack" style="gap: 12px">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px"><span class="ml-icon"><Icon name={c.icon} /></span><span class="ml-badge">{c.kind}</span></div>
+            <h3 class="ml-h3">{c.name}</h3>
+            <p class="ml-p" style="font-size: 15px; flex-grow: 1">{c.text}</p>
+            <span class="ml-small">{c.stack}</span>
+            {c.href && <a class="ml-link" href={c.href}>Visit site <span aria-hidden="true">→</span></a>}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Cta title="Want something like this for your business?" lead="Tell us what it has to do. We reply with what we would build first and why." />
+</Base>
