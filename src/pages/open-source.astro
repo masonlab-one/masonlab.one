@@ -4,6 +4,7 @@ import Icon from '../components/Icon.astro';
 import PageHero from '../components/PageHero.astro';
 import SectionHead from '../components/SectionHead.astro';
 import packages from '../data/packages.json';
+import { packageCount } from '../data/site';
 
 const sentence = (t: string) => (/[.!?]$/.test(t.trim()) ? t.trim() : `${t.trim()}.`);
 const registries = new Set(packages.flatMap((p) => p.registry.split(' · ')).filter((r) => ['NuGet', 'npm', 'pub.dev'].includes(r)));
@@ -11,7 +12,7 @@ const labels: Record<string, string> = { net: '.NET', angular: 'Angular', flutte
 const platforms = ['net', 'angular', 'flutter', 'tools'].filter((p) => packages.some((k) => k.platform === p));
 
 const stats = [
-  { n: String(packages.length), t: 'packages released' },
+  { n: String(packageCount), t: 'packages released' },
   { n: String(registries.size), t: `registries: ${[...registries].join(', ')}` },
   { n: '100+', t: 'documentation pages' },
   { n: 'MIT', t: 'or Apache-2.0, free forever' },
@@ -24,7 +25,7 @@ const upstream = [
   { title: 'Urdu and Pakistan support', text: 'Vuetify, VeeValidate, timeago.js, go-playground/validator, Flutter form_builder_validators, django-localflavor, Datafaker, and Faker for JavaScript, Python, Ruby, Go and Rust.', tags: ['Urdu', 'Pakistan', 'i18n'] },
 ];
 ---
-<Base title="Open source · MasonLab" description={`${packages.length} free MasonLab packages for .NET, Angular and Flutter on NuGet, npm and pub.dev, under MIT or Apache-2.0, with step-by-step docs.`} active="oss">
+<Base title="Open source · MasonLab" description={`${packageCount} free MasonLab packages for .NET, Angular and Flutter on NuGet, npm and pub.dev, under MIT or Apache-2.0, with step-by-step docs.`} active="oss">
   <PageHero eyebrow="Open source">
     <Fragment slot="title">Free packages from the <span class="ml-grad">software we run</span>.</Fragment>
     <Fragment slot="lead">Released under MIT or Apache-2.0 on NuGet, npm and pub.dev, each with step-by-step guides and full, compiled examples.</Fragment>
@@ -51,7 +52,7 @@ const upstream = [
             <button type="button" class="ml-btn" aria-pressed="true" data-platform="all">All</button>
             {platforms.map((p) => <button type="button" class="ml-btn" aria-pressed="false" data-platform={p}>{labels[p]}</button>)}
           </div>
-          <span class="ml-small" aria-live="polite" data-count>{packages.length} packages</span>
+          <span class="ml-small" aria-live="polite" data-count>{packages.length} projects</span>
         </div>
       </SectionHead>
       <div class="ml-grid ml-g3">

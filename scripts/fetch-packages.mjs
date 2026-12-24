@@ -3,7 +3,9 @@
 // A repository is listed when it is public, not a fork, not archived, has a GitHub release, and has no topic
 // `site-exclude`. Its card shows the repository description. The platform comes from the repository language,
 // unless `overrides` below or a topic `platform-<name>` (for example `platform-tools`) says otherwise.
-// Writes src/data/packages.json. On any error the committed file stays as it is, so a build never breaks.
+// Writes src/data/packages.json. One repository can publish several packages, so the number of packages in the public
+// registries is counted separately and written to src/data/package-counts.json.
+// On any error the committed files stay as they are, so a build never breaks.
 
 import { writeFileSync } from 'node:fs';
 
@@ -17,7 +19,7 @@ const byLanguage = {
   Dart: { platform: 'flutter', registry: 'pub.dev' },
 };
 const registryByTopic = { 'registry-nuget-cli': 'NuGet · CLI', 'registry-nuget-action': 'NuGet · Action' };
-const first = ['subscriptions', 'vault', 'fbr-invoicing', 'postgres-search', 'design-tokens', 'golden-grid', 'ng-problem-details'];
+const first = ['subscriptions', 'vault', 'fbr-invoicing', 'postgres-search', 'design-tokens', 'golden-grid', 'problem-details'];
 // Repositories whose language says little about what they ship. Topics win over these.
 const overrides = {
   'design-tokens': { platform: 'tools', registry: 'NuGet · CLI' },
@@ -68,4 +70,26 @@ try {
   console.log(`packages: ${packages.length}`);
 } catch (error) {
   console.warn(`packages: kept the committed list (${error.message})`);
+}
+
+async function json(url) {
+  const res = await fetch(url, { headers: { 'user-agent': 'masonlab-site' } });
+  if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
+  return res.json();
+}
+
+try {
+  const nuget = await json('https://azuresearch-usnc.nuget.org/query?q=owner:MasonLab&prerelease=true&semVerLevel=2.0.0&take=1');
+  const npm = await json('https://registry.npmjs.org/-/v1/search?text=masonlab&size=250');
+  const pub = await json('https://pub.dev/api/search?q=publisher:masonlab.one');
+  const counts = {
+    nuget: nuget.totalHits,
+    npm: npm.objects.filter((o) => o.package.name.startsWith('@masonlab/')).length,
+    pub: pub.packages.length,
+  };
+  if (!Object.values(counts).every((n) => Number.isInteger(n) && n > 0)) throw new Error(`unexpected counts ${JSON.stringify(counts)}`);
+  writeFileSync('src/data/package-counts.json', JSON.stringify(counts, null, 2) + '\n');
+  console.log(`published packages: ${JSON.stringify(counts)}`);
+} catch (error) {
+  console.warn(`published packages: kept the committed counts (${error.message})`);
 }

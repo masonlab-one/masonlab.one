@@ -1,6 +1,7 @@
-import packages from './packages.json';
+import counts from './package-counts.json';
 
-export const packageCount = packages.length;
+// Packages published on NuGet, npm and pub.dev. One repository can publish several.
+export const packageCount = counts.nuget + counts.npm + counts.pub;
 
 export const gamesClubSlides = [
   { src: '/img/gc-home-desktop.jpg', caption: 'Home: play as a guest or sign in' },
