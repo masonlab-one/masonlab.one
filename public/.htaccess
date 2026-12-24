@@ -1,5 +1,6 @@
 ErrorDocument 404 /404.html
 Options -Indexes
+AddType text/vcard .vcf
 
 <IfModule mod_rewrite.c>
   RewriteEngine On

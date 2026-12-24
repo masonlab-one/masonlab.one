@@ -1,0 +1,86 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import SectionHead from '../components/SectionHead.astro';
+import { contact } from '../data/site';
+import type { IconName } from '../data/icons';
+
+// The QR code on the printed business card opens this page: keep the /ahmer/ address working.
+const skills: { title: string; text: string; icon: IconName }[] = [
+  { title: 'Software architecture', text: 'Microservices, clean architecture, multi-tenant SaaS, messaging, identity and permissions, mostly on .NET.', icon: 'arch' },
+  { title: 'Web apps', text: 'Angular, React with Next.js, and Blazor, from the API to the screen.', icon: 'web' },
+  { title: 'Mobile and desktop', text: 'Flutter, React Native, .NET MAUI and WPF.', icon: 'mobile' },
+  { title: 'Data', text: 'MongoDB and PostgreSQL design, from schema to search and performance.', icon: 'data' },
+  { title: 'Cloud and DevOps', text: 'Azure and self-managed Linux servers, with tested deployments, backups and secrets kept out of the code.', icon: 'cloud' },
+  { title: 'Open source', text: 'I build the MasonLab packages and contribute to MongoDB, .NET Aspire, Testcontainers and other projects.', icon: 'git' },
+];
+
+const work: { kind: string; title: string; text: string; href?: string; link?: string }[] = [
+  { kind: 'Product', title: 'Games Club', text: 'Online puzzles with a daily challenge, tournaments, leaderboards and clubs.', href: 'https://gamesclub.one', link: 'Play Games Club' },
+  { kind: 'Business systems', title: 'Accounting, school admin and ERP', text: 'Vouchers, banking and audit; admissions, attendance and exams; production, inventory, purchases and sales.' },
+  { kind: 'Open source', title: 'MasonLab packages', text: 'Subscription billing, rotating credentials, Urdu and Arabic name search, FBR digital invoicing and more.', href: '/open-source/', link: 'See the packages' },
+];
+---
+<Base title="Ahmer Sohail · Founder and software architect, MasonLab" description="Ahmer Sohail is the founder of MasonLab and a software architect in Karachi, Pakistan, building .NET, web and mobile products since 2016.">
+  <section class="ml-hero ml-dark">
+    <div class="ml-glow" style="background: #3B82F6; top: -260px; right: -160px"></div>
+    <div class="ml-glow" style="background: #8B5CF6; bottom: -340px; left: -220px; opacity: 0.2"></div>
+    <div class="ml-wrap" style="padding-block: clamp(48px, 8vw, 104px)">
+      <div class="ml-stack" style="gap: 20px; max-width: 760px">
+        <span class="ml-eyebrow ml-in">Founder &amp; Software Architect</span>
+        <h1 class="ml-h1 ml-in ml-d1">Ahmer Sohail</h1>
+        <p class="ml-lead ml-in ml-d2">I design, build and run software at MasonLab, my studio in Karachi, Pakistan. I have been building .NET products since 2016, across architecture, APIs, web, mobile, cloud and DevOps.</p>
+        <div class="ml-row ml-in ml-d3 bio-actions">
+          <a class="ml-btn ml-btn-primary" href="/ahmer-sohail.vcf"><Icon name="users" size={20} />Save contact</a>
+          <a class="ml-btn ml-btn-ghost" href={contact.whatsapp}><Icon name="chat" size={20} />WhatsApp</a>
+          <a class="ml-btn ml-btn-ghost" href={`mailto:${contact.email}`}><Icon name="mail" size={20} />Email</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ml-sec">
+    <div class="ml-wrap">
+      <SectionHead eyebrow="What I do" title="From the first plan to production." />
+      <div class="ml-grid ml-g3">
+        {skills.map((s) => (
+          <div class="ml-card ml-reveal ml-stack" style="gap: 12px">
+            <span class="ml-icon"><Icon name={s.icon} /></span>
+            <h3 class="ml-h3">{s.title}</h3>
+            <p class="ml-p">{s.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="ml-sec ml-soft">
+    <div class="ml-wrap">
+      <SectionHead eyebrow="What I've built" title="Products, systems and packages." />
+      <div class="ml-grid ml-g3">
+        {work.map((w) => (
+          <div class="ml-card ml-reveal ml-stack" style="gap: 12px">
+            <span class="ml-badge ml-badge-blue" style="align-self: flex-start">{w.kind}</span>
+            <h3 class="ml-h3">{w.title}</h3>
+            <p class="ml-p">{w.text}</p>
+            {w.href && <a class="ml-link" href={w.href} style="margin-top: auto">{w.link} <span aria-hidden="true">→</span></a>}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="ml-sec">
+    <div class="ml-wrap ml-stack" style="gap: 20px">
+      <span class="ml-eyebrow">Contact</span>
+      <h2 class="ml-h2">Tell me what you need built.</h2>
+      <p class="ml-lead">Email <a href={`mailto:${contact.email}`}>{contact.email}</a>, or message me on WhatsApp at <a href={contact.whatsapp} style="white-space: nowrap">{contact.whatsappLabel}</a>. My code is on <a href="https://github.com/ahmersohail00">GitHub</a>.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  @media (max-width: 640px) {
+    .bio-actions { flex-direction: column; align-items: stretch; }
+  }
+</style>
