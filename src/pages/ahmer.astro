@@ -14,7 +14,15 @@ const skills: { title: string; text: string; icon: IconName }[] = [
   { title: 'Mobile and desktop', text: 'Flutter, React Native, .NET MAUI and WPF.', icon: 'mobile' },
   { title: 'Data', text: 'MongoDB and PostgreSQL design, from schema to search and performance.', icon: 'data' },
   { title: 'Cloud and DevOps', text: 'Azure and self-managed Linux servers, with tested deployments, backups and secrets kept out of the code.', icon: 'cloud' },
+  { title: 'AI in business software', text: 'Assistants, document reading and agents built into a system, with permissions, logging and a person in charge.', icon: 'spark' },
   { title: 'Open source', text: 'I build the MasonLab packages and contribute to MongoDB, .NET Aspire, Testcontainers and other projects.', icon: 'git' },
+];
+
+const aiSteps = [
+  { n: '01', title: 'I plan', text: 'I write down the problem and the design first. AI turns the approved plan into small, ordered tasks.' },
+  { n: '02', title: 'AI builds', text: 'Coding agents write the routine parts from my own foundation and patterns, often several tasks side by side.' },
+  { n: '03', title: 'Agents review', text: 'Separate review agents check architecture, security, performance and test coverage. Automated tests and scans run too.' },
+  { n: '04', title: 'I decide', text: 'I make the design decisions and decide what ships. The time saved goes into your business rules, not boilerplate.' },
 ];
 
 const work: { kind: string; title: string; text: string; href?: string; link?: string }[] = [
@@ -44,12 +52,28 @@ const work: { kind: string; title: string; text: string; href?: string; link?: s
   <section class="ml-sec">
     <div class="ml-wrap">
       <SectionHead eyebrow="What I do" title="From the first plan to production." />
-      <div class="ml-grid ml-g3">
+      <div class="ml-grid ml-g3 bio-skills">
         {skills.map((s) => (
           <div class="ml-card ml-reveal ml-stack" style="gap: 12px">
             <span class="ml-icon"><Icon name={s.icon} /></span>
             <h3 class="ml-h3">{s.title}</h3>
             <p class="ml-p">{s.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="ml-sec ml-dark" id="ai" style="position: relative; overflow: hidden; scroll-margin-top: 72px">
+    <div class="ml-glow" style="background: #8B5CF6; top: -260px; right: -200px; opacity: 0.22"></div>
+    <div class="ml-wrap" style="position: relative">
+      <SectionHead eyebrow="How I use AI" title="One architect, a team of AI agents." lead="I use AI at every stage, so projects move much faster than when everything was written by hand." />
+      <div class="ml-grid ml-g4">
+        {aiSteps.map((s) => (
+          <div class="ml-card ml-reveal ml-stack" style="gap: 12px">
+            <span class="ml-grad" style="font-size: 36px; font-weight: 900; line-height: 1">{s.n}</span>
+            <h3 class="ml-h3">{s.title}</h3>
+            <p class="ml-p" style="font-size: 15px">{s.text}</p>
           </div>
         ))}
       </div>
@@ -76,12 +100,13 @@ const work: { kind: string; title: string; text: string; href?: string; link?: s
     <div class="ml-wrap ml-stack" style="gap: 20px">
       <span class="ml-eyebrow">Contact</span>
       <h2 class="ml-h2">Tell me what you need built.</h2>
-      <p class="ml-lead">Email <a href={`mailto:${email}`}>{email}</a>, or message me on WhatsApp at <a href={contact.whatsapp} style="white-space: nowrap">{contact.whatsappLabel}</a>. My code is on <a href="https://github.com/ahmersohail00">GitHub</a>.</p>
+      <p class="ml-lead" style="text-wrap: wrap; max-width: 760px">Email <a href={`mailto:${email}`}>{email}</a>, or message me on WhatsApp at <a href={contact.whatsapp} style="white-space: nowrap">{contact.whatsappLabel}</a>.<br />My code is on <a href="https://github.com/ahmersohail00">GitHub</a>.</p>
     </div>
   </section>
 </Base>
 
 <style>
+  .bio-skills > :last-child { grid-column: 1 / -1; }
   @media (max-width: 640px) {
     .bio-actions { flex-direction: column; align-items: stretch; }
   }

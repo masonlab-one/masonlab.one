@@ -8,7 +8,7 @@ import Cta from '../components/Cta.astro';
 import { gamesClubSlides, steps, packageCount } from '../data/site';
 import type { IconName } from '../data/icons';
 
-const stack = ['C#', '.NET 10', 'ASP.NET Core', '.NET Aspire', 'EF Core', 'Angular', 'React', 'Next.js', 'Blazor', 'Flutter', 'React Native', '.NET MAUI', 'MongoDB', 'PostgreSQL', 'SQL Server', 'Redis', 'RabbitMQ', 'Azure', 'Docker', 'Kubernetes', 'GitLab CI', 'GitHub Actions', 'OpenBao'];
+const stack = ['C#', '.NET 10', 'ASP.NET Core', '.NET Aspire', 'EF Core', 'Angular', 'React', 'Next.js', 'Blazor', 'Flutter', 'React Native', '.NET MAUI', 'MongoDB', 'PostgreSQL', 'SQL Server', 'Redis', 'RabbitMQ', 'Azure', 'Docker', 'Kubernetes', 'GitLab CI', 'GitHub Actions', 'OpenBao', 'Claude Code'];
 
 const stats = [
   { n: '10 years', t: 'building .NET products, since 2016' },
@@ -25,6 +25,8 @@ const services: { title: string; text: string; icon: IconName }[] = [
   { title: 'Data and search', text: 'MongoDB and PostgreSQL design, from schema to search, reporting and performance tuning.', icon: 'data' },
   { title: 'Pakistan-ready software', text: 'FBR digital invoicing, PKR and lakh formatting, Urdu search and right-to-left interfaces built in.', icon: 'globe' },
 ];
+
+const ai = { title: 'AI features and automation', text: 'Assistants that answer from your own data, documents read into your system, and agents that respect the same permissions as your users.', icon: 'spark' as IconName };
 
 const foundation = ['Sign-in and single sign-on', 'Roles and permissions', 'Organizations and multi-tenancy', 'Subscriptions and billing', 'Background jobs and messaging', 'Audit trail and soft delete', 'Light and dark themes, Urdu', 'CI/CD, backups and monitoring'];
 
@@ -51,7 +53,7 @@ const featured = [
       <div class="ml-stack" style="gap: 26px">
         <span class="ml-eyebrow ml-in">Software studio · Karachi, Pakistan</span>
         <h1 class="ml-h1 ml-in ml-d1">Software that holds up in <span class="ml-grad">production</span>.</h1>
-        <p class="ml-lead ml-in ml-d2">MasonLab designs, builds and runs business systems, web and mobile apps, and the cloud they live on. Everything we build is under one roof, including our own products and open-source packages.</p>
+        <p class="ml-lead ml-in ml-d2">MasonLab designs, builds and runs business systems, web and mobile apps, and the cloud they live on, with AI where it saves real work. Everything we build is under one roof, including our own products and open-source packages.</p>
         <div class="ml-row ml-in ml-d3" style="padding-top: 6px">
           <a class="ml-btn ml-btn-primary" href="/about/#contact">Start a project <span aria-hidden="true">→</span></a>
           <a class="ml-btn ml-btn-ghost" href="/work/">See our work</a>
@@ -108,6 +110,10 @@ const featured = [
             <p class="ml-p">{s.text}</p>
           </a>
         ))}
+        <a class="ml-card ml-card-hover ml-reveal" href="/services/#ai" style="grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start; color: #0F172A">
+          <span class="ml-icon"><Icon name={ai.icon} /></span>
+          <div class="ml-stack" style="gap: 6px; flex: 1 1 260px"><h3 class="ml-h3">{ai.title}</h3><p class="ml-p">{ai.text}</p></div>
+        </a>
       </div>
     </div>
   </section>

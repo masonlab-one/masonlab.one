@@ -14,7 +14,8 @@ const services: { n: string; title: string; icon: IconName; text: string; stack:
   { n: '03', title: 'Mobile and desktop apps', icon: 'mobile', text: 'Apps that share one back end and one design with your web product.', stack: 'Flutter · React Native · .NET MAUI · WPF', items: ['Android and iOS apps from one code base', 'Windows desktop apps for offices and shop floors', 'Offline use with sync when the connection returns', 'Store release and update pipeline'] },
   { n: '04', title: 'Cloud and DevOps', icon: 'cloud', text: 'Your apps running on Azure or on your own servers, with nothing left to chance.', stack: 'Azure · Linux · Docker · Kubernetes · Caddy · GitLab CI · GitHub Actions', items: ['Staging and production environments with HTTPS', 'CI/CD: build, tests, security scans, deploy, database backup before every migration', 'Secrets in Vault or OpenBao, encrypted off-site backups', 'Firewall, private admin access and monitoring'] },
   { n: '05', title: 'Data and search', icon: 'data', text: 'Databases designed for the questions your business asks.', stack: 'MongoDB · PostgreSQL · SQL Server · Redis', items: ['Schema and index design for MongoDB and PostgreSQL', 'Search that finds Urdu and Arabic names however they were typed', 'Slow query fixes and performance tuning', 'Reporting and accounting data models'] },
-  { n: '06', title: 'Pakistan-ready software', icon: 'globe', text: 'Local rules and formats handled properly, not patched on later.', stack: 'Built on our open-source FBR, globalization and search packages', items: ['FBR digital invoicing integration, sandbox to production', 'PKR amounts, lakh and crore grouping, Urdu digits', 'Urdu interfaces with correct right-to-left layout', 'Pakistani holidays, phone numbers and CNIC validation'] },
+  { n: '06', title: 'AI features and automation', icon: 'spark', text: 'AI added to the system you already run, where it saves real work, with your permissions and your people in control.', stack: 'Microsoft Agent Framework · Microsoft.Extensions.AI · Model Context Protocol · Claude · OpenAI · pgvector', items: ['Assistants that answer from your own documents and data, and show their sources', 'Invoices, forms and letters read into structured data, checked by a person before saving', 'Agents that work through your APIs, limited to what each user may do', 'Test sets, activity logs and cost limits before anything goes live'] },
+  { n: '07', title: 'Pakistan-ready software', icon: 'globe', text: 'Local rules and formats handled properly, not patched on later.', stack: 'Built on our open-source FBR, globalization and search packages', items: ['FBR digital invoicing integration, sandbox to production', 'PKR amounts, lakh and crore grouping, Urdu digits', 'Urdu interfaces with correct right-to-left layout', 'Pakistani holidays, phone numbers and CNIC validation'] },
 ];
 
 const foundation: { title: string; text: string; icon: IconName }[] = [
@@ -32,7 +33,7 @@ const models = [
   { tag: 'Ongoing', title: 'Run and support', text: 'We keep your systems patched, backed up, monitored and improving.', items: ['Updates and security patches', 'Monitoring, backups and restores', 'Small features every month'] },
 ];
 ---
-<Base title="Services · MasonLab" description="Software architecture, web, mobile and desktop apps, cloud and DevOps, data and search, and Pakistan-ready software, from one team." active="services">
+<Base title="Services · MasonLab" description="Software architecture, web, mobile and desktop apps, cloud and DevOps, data and search, AI features and Pakistan-ready software, from one team." active="services">
   <PageHero eyebrow="Services">
     <Fragment slot="title">One team for the whole system: <span class="ml-grad">design, build, ship and run</span>.</Fragment>
     <Fragment slot="lead">We work with businesses that need software they can rely on for years, not a demo. You talk directly to the architect who writes the code.</Fragment>
@@ -42,7 +43,7 @@ const models = [
   <section class="ml-sec">
     <div class="ml-wrap ml-stack" style="gap: clamp(20px, 3vw, 28px)">
       {services.map((s) => (
-        <div class="ml-card ml-reveal" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: clamp(24px, 4vw, 48px); padding: clamp(26px, 3.4vw, 44px)">
+        <div class="ml-card ml-reveal" id={s.icon === 'spark' ? 'ai' : undefined} style="scroll-margin-top: 96px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: clamp(24px, 4vw, 48px); padding: clamp(26px, 3.4vw, 44px)">
           <div class="ml-stack" style="gap: 14px">
             <div class="ml-row" style="gap: 14px"><span class="ml-icon"><Icon name={s.icon} /></span><span class="ml-mono ml-small" style="font-weight: 700; color: #2563EB">{s.n}</span></div>
             <h2 class="ml-h3" style="font-size: clamp(22px, 2.2vw, 28px)">{s.title}</h2>

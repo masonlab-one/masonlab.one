@@ -9,6 +9,7 @@ import type { IconName } from '../data/icons';
 const values: { title: string; text: string; icon: IconName }[] = [
   { title: 'Plan before code', text: 'A written problem and a reviewed plan save more time than any framework.', icon: 'book' },
   { title: 'Run what we build', text: 'Monitoring, backups and secrets are part of the work, not an afterthought.', icon: 'shield' },
+  { title: 'AI with a person in charge', text: 'AI agents help us plan, write and review code. A person decides what ships.', icon: 'spark' },
   { title: 'Share what we reuse', text: 'Useful parts become open-source packages, and we fix the tools we depend on.', icon: 'git' },
 ];
 
@@ -17,6 +18,7 @@ const stack = [
   { title: 'Front end and mobile', items: ['Angular', 'React', 'Next.js', 'Blazor', 'Flutter', 'React Native', '.NET MAUI', 'WPF'] },
   { title: 'Data and messaging', items: ['MongoDB', 'PostgreSQL', 'SQL Server', 'Redis', 'RabbitMQ'] },
   { title: 'Cloud and DevOps', items: ['Azure', 'Linux', 'Docker', 'Kubernetes', 'Caddy', 'GitLab CI', 'GitHub Actions', 'OpenBao'] },
+  { title: 'AI-assisted development', items: ['Claude Code', 'Agent skills', 'Review agents'] },
 ];
 
 const channels: { icon: IconName; label: string; text: string; href?: string }[] = [
@@ -26,7 +28,7 @@ const channels: { icon: IconName; label: string; text: string; href?: string }[]
   { icon: 'git', label: 'GitHub', text: 'github.com/masonlab-one', href: contact.github },
 ];
 
-const needs = ['A new system or app', 'An architecture review', 'Cloud, DevOps or hosting', 'FBR invoicing integration', 'Help with one of our packages', 'Something else'];
+const needs = ['A new system or app', 'An architecture review', 'AI features or automation', 'Cloud, DevOps or hosting', 'FBR invoicing integration', 'Help with one of our packages', 'Something else'];
 ---
 <Base title="About and contact · MasonLab" description="MasonLab is a software studio in Karachi, Pakistan, founded by software architect Ahmer Sohail. Email hello@masonlab.one or WhatsApp +92 332 3773111." active="about">
   <PageHero eyebrow="About">
@@ -52,7 +54,7 @@ const needs = ['A new system or app', 'An architecture review', 'Cloud, DevOps o
   <section class="ml-sec ml-soft">
     <div class="ml-wrap">
       <SectionHead eyebrow="What we believe" title="Software should be boring to run." />
-      <div class="ml-grid ml-g3">
+      <div class="ml-grid ml-g4">
         {values.map((v) => (
           <div class="ml-card ml-card-hover ml-reveal ml-stack" style="gap: 12px">
             <span class="ml-icon"><Icon name={v.icon} /></span>
