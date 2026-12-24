@@ -75,6 +75,7 @@
 .ml-dark .ml-badge{background:#1E293B;color:#CBD5E1}
 .ml-check{display:flex;gap:10px;font-size:16px;line-height:1.5;color:var(--ml-text-2)}
 .ml-check svg{flex:none;margin-top:3px;color:#16A34A}
+.ml-dark .ml-check{color:#CBD5E1}.ml-dark .ml-check svg{color:#A3E635}
 .ml-code{font-family:var(--ml-mono);font-size:14px;background:var(--ml-ink);color:#E2E8F0;border-radius:var(--ml-r);padding:18px 20px;border:1px solid var(--ml-ink-3);overflow-x:auto;white-space:nowrap}
 .ml-code b{color:var(--ml-lime);font-weight:400}
 

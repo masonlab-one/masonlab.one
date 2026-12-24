@@ -104,7 +104,7 @@ const ogImage = new URL('/og.png', Astro.site);
             c.hidden = !on;
             if (on) shown++;
           });
-          if (count) count.textContent = `${shown} ${shown === 1 ? 'package' : 'packages'}`;
+          if (count) count.textContent = `${shown} ${shown === 1 ? 'project' : 'projects'}`;
         }));
       }
     </script>

@@ -24,6 +24,12 @@ const clients: { kind: string; name: string; text: string; stack: string; href?:
   { kind: 'Trading ERP', name: 'Nakheel Ul Madinah', text: 'Inventory, purchases, sales and accounting for a trading business.', stack: '.NET · Blazor · PostgreSQL', icon: 'data' },
   { kind: 'Website', name: 'GAITECH PRO', text: 'Company website for an engineering firm.', stack: 'Next.js · React', href: 'https://gaitechpro.com', icon: 'web' },
 ];
+
+const aiWork: { title: string; text: string; icon: IconName }[] = [
+  { title: 'A template made for AI', text: 'Our ready-made template carries its architecture decisions and step-by-step instructions, so an AI agent follows the same patterns we do.', icon: 'book' },
+  { title: 'Separate review agents', text: 'Architecture, code, security, performance and test coverage each get their own review agent.', icon: 'search' },
+  { title: 'Checks that run by themselves', text: 'Guards protect the core code, and AI-written code goes through the same tests and scans as any other.', icon: 'shield' },
+];
 ---
 <Base title="Work · MasonLab" description="Games Club, MasonLab Docs and the business systems we built and run for schools, manufacturers and traders." active="work">
   <PageHero eyebrow="Work">
@@ -45,7 +51,7 @@ const clients: { kind: string; name: string; text: string; stack: string; href?:
             <Check>Admin console for catalogue, tournaments and limits</Check>
             <Check>Light and dark themes, right-to-left Urdu, works offline</Check>
           </div>
-          <div class="ml-row">{['.NET', 'Angular', 'PostgreSQL', 'PWA'].map((b) => <span class="ml-badge">{b}</span>)}</div>
+          <div class="ml-row">{['.NET', 'Angular', 'PostgreSQL', 'PWA', 'Built with AI'].map((b) => <span class="ml-badge">{b}</span>)}</div>
           <div class="ml-row" style="padding-top: 4px"><a class="ml-btn ml-btn-primary" href="https://gamesclub.one">Play at gamesclub.one <span aria-hidden="true">→</span></a></div>
         </div>
       </div>
@@ -67,7 +73,7 @@ const clients: { kind: string; name: string; text: string; stack: string; href?:
           <Check>Full, compiled code examples and flow diagrams</Check>
           <Check>Search, light and dark themes, and app downloads where a package ships one</Check>
         </div>
-        <div class="ml-row">{['Astro', 'GitHub Actions', 'GitHub Pages'].map((b) => <span class="ml-badge">{b}</span>)}</div>
+        <div class="ml-row">{['Astro', 'GitHub Actions', 'GitHub Pages', 'Built with AI'].map((b) => <span class="ml-badge">{b}</span>)}</div>
         <div class="ml-row" style="padding-top: 4px"><a class="ml-btn ml-btn-primary" href="https://docs.masonlab.one">Open docs.masonlab.one <span aria-hidden="true">→</span></a></div>
       </div>
       <div class="ml-reveal"><BrowserSlider host="docs.masonlab.one" label="documentation" slides={docsSlides} /></div>
@@ -85,6 +91,23 @@ const clients: { kind: string; name: string; text: string; stack: string; href?:
           </div>
         </div>
         <a class="ml-btn ml-btn-ghost" href="/about/#contact">Ask for early access</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ml-sec ml-soft" id="ai" style="scroll-margin-top: 72px">
+    <div class="ml-wrap">
+      <SectionHead eyebrow="AI in our own work" title="How we finish projects faster." lead="Games Club, our packages, our ready-made template and the systems on this page were built with AI agents. They take on the routine work, often several tasks side by side, while a person owns the plan and the decisions.">
+        <a class="ml-link" href="/services/#ai">AI for your system <span aria-hidden="true">→</span></a>
+      </SectionHead>
+      <div class="ml-grid ml-g3">
+        {aiWork.map((a) => (
+          <div class="ml-card ml-reveal ml-stack" style="gap: 12px">
+            <span class="ml-icon"><Icon name={a.icon} /></span>
+            <h3 class="ml-h3">{a.title}</h3>
+            <p class="ml-p">{a.text}</p>
+          </div>
+        ))}
       </div>
     </div>
   </section>

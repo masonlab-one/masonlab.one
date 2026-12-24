@@ -8,7 +8,7 @@ import Cta from '../components/Cta.astro';
 import { gamesClubSlides, steps, packageCount } from '../data/site';
 import type { IconName } from '../data/icons';
 
-const stack = ['C#', '.NET 10', 'ASP.NET Core', '.NET Aspire', 'EF Core', 'Angular', 'React', 'Next.js', 'Blazor', 'Flutter', 'React Native', '.NET MAUI', 'MongoDB', 'PostgreSQL', 'SQL Server', 'Redis', 'RabbitMQ', 'Azure', 'Docker', 'Kubernetes', 'GitLab CI', 'GitHub Actions', 'OpenBao'];
+const stack = ['C#', '.NET 10', 'ASP.NET Core', '.NET Aspire', 'EF Core', 'Angular', 'React', 'Next.js', 'Blazor', 'Flutter', 'React Native', '.NET MAUI', 'MongoDB', 'PostgreSQL', 'SQL Server', 'Redis', 'RabbitMQ', 'Azure', 'Docker', 'Kubernetes', 'GitLab CI', 'GitHub Actions', 'OpenBao', 'AI agents'];
 
 const stats = [
   { n: '10 years', t: 'building .NET products, since 2016' },
@@ -17,13 +17,16 @@ const stats = [
   { n: '15+', t: 'upstream projects contributed to' },
 ];
 
-const services: { title: string; text: string; icon: IconName }[] = [
+const services: { title: string; text: string; icon: IconName; href?: string }[] = [
   { title: 'Software architecture', text: 'Clean architecture, microservices, CQRS and multi-tenant SaaS on .NET, designed to change safely for years.', icon: 'arch' },
   { title: 'Web applications', text: 'Admin portals and customer apps in Angular, React and Blazor, on fast ASP.NET Core APIs.', icon: 'web' },
   { title: 'Mobile and desktop apps', text: 'Flutter, React Native, .NET MAUI and WPF apps that share one back end with the web.', icon: 'mobile' },
   { title: 'Cloud and DevOps', text: 'Azure or your own Linux servers: Docker, CI/CD, backups, secrets and monitoring, set up and handed over.', icon: 'cloud' },
   { title: 'Data and search', text: 'MongoDB and PostgreSQL design, from schema to search, reporting and performance tuning.', icon: 'data' },
   { title: 'Pakistan-ready software', text: 'FBR digital invoicing, PKR and lakh formatting, Urdu search and right-to-left interfaces built in.', icon: 'globe' },
+  { title: 'AI features and automation', text: 'Assistants that answer from your own data, documents read into your system, and agents that respect your permissions.', icon: 'spark', href: '/services/#ai' },
+  { title: 'Software and AI consultancy', text: 'A second opinion, a review or a written plan before you commit money or months.', icon: 'book', href: '/services/#consultancy' },
+  { title: 'Help for your team', text: 'Reviews and hands-on support for your developers, architects and DevSecOps engineers.', icon: 'users', href: '/services/#teams' },
 ];
 
 const foundation = ['Sign-in and single sign-on', 'Roles and permissions', 'Organizations and multi-tenancy', 'Subscriptions and billing', 'Background jobs and messaging', 'Audit trail and soft delete', 'Light and dark themes, Urdu', 'CI/CD, backups and monitoring'];
@@ -51,7 +54,7 @@ const featured = [
       <div class="ml-stack" style="gap: 26px">
         <span class="ml-eyebrow ml-in">Software studio · Karachi, Pakistan</span>
         <h1 class="ml-h1 ml-in ml-d1">Software that holds up in <span class="ml-grad">production</span>.</h1>
-        <p class="ml-lead ml-in ml-d2">MasonLab designs, builds and runs business systems, web and mobile apps, and the cloud they live on. Everything we build is under one roof, including our own products and open-source packages.</p>
+        <p class="ml-lead ml-in ml-d2">MasonLab designs, builds and runs business systems, web and mobile apps, and the cloud they live on, with AI where it saves real work. Everything we build is under one roof, including our own products and open-source packages.</p>
         <div class="ml-row ml-in ml-d3" style="padding-top: 6px">
           <a class="ml-btn ml-btn-primary" href="/about/#contact">Start a project <span aria-hidden="true">→</span></a>
           <a class="ml-btn ml-btn-ghost" href="/work/">See our work</a>
@@ -102,7 +105,7 @@ const featured = [
       </SectionHead>
       <div class="ml-grid ml-g3">
         {services.map((s) => (
-          <a class="ml-card ml-card-hover ml-reveal" href="/services/" style="display: flex; flex-direction: column; gap: 14px; color: #0F172A">
+          <a class="ml-card ml-card-hover ml-reveal" href={s.href ?? '/services/'} style="display: flex; flex-direction: column; gap: 14px; color: #0F172A">
             <span class="ml-icon"><Icon name={s.icon} /></span>
             <h3 class="ml-h3">{s.title}</h3>
             <p class="ml-p">{s.text}</p>
@@ -127,7 +130,7 @@ const featured = [
             <Check>Tournaments, events, leaderboards and clubs</Check>
             <Check>Light and dark themes, right-to-left Urdu</Check>
           </div>
-          <div class="ml-row">{['.NET', 'Angular', 'PostgreSQL', 'PWA'].map((b) => <span class="ml-badge">{b}</span>)}</div>
+          <div class="ml-row">{['.NET', 'Angular', 'PostgreSQL', 'PWA', 'Built with AI'].map((b) => <span class="ml-badge">{b}</span>)}</div>
           <div class="ml-row" style="padding-top: 4px"><a class="ml-btn ml-btn-primary" href="https://gamesclub.one">Play at gamesclub.one <span aria-hidden="true">→</span></a></div>
           <div class="ml-card" style="display: flex; gap: 16px; align-items: center; background: #F8FAFC; border-style: dashed; margin-top: 8px">
             <span class="ml-icon" style="background: #ECFCCB; color: #3F6212"><Icon name="calc" /></span>
@@ -141,9 +144,9 @@ const featured = [
   <section class="ml-sec ml-soft">
     <div class="ml-wrap ml-split">
       <div class="ml-stack ml-reveal" style="gap: 20px">
-        <span class="ml-eyebrow">Our foundation</span>
-        <h2 class="ml-h2">Your project starts on day 30, not day 1.</h2>
-        <p class="ml-lead">Every project starts from our own production-tested foundation: a .NET back end, an Angular web app and Flutter mobile apps that already work together. Your budget goes on what makes your product different.</p>
+        <span class="ml-eyebrow">Our ready-made template</span>
+        <h2 class="ml-h2">The groundwork is already done.</h2>
+        <p class="ml-lead">Every project starts from our own ready-made, production-tested template: a .NET back end, an Angular web app and Flutter mobile apps that already work together. It was built with AI and comes ready for AI agents, so new features follow the same patterns. Your budget goes on what makes your product different.</p>
         <div class="ml-grid ml-g2" style="gap: 12px 24px; padding-top: 6px">
           {foundation.map((f) => <Check>{f}</Check>)}
         </div>
@@ -163,7 +166,7 @@ const featured = [
     <div class="ml-glow" style="background: #06B6D4; top: -260px; right: -200px; opacity: 0.18"></div>
     <div class="ml-wrap" style="position: relative">
       <SectionHead eyebrow="Open source" title="The parts we reuse, we give away." lead="Billing, secrets, search, invoicing and testing pieces from our own products, free under MIT or Apache-2.0, each with step-by-step docs.">
-        <div class="ml-row"><a class="ml-btn ml-btn-light" href="/open-source/">Browse {packageCount} packages</a><a class="ml-btn ml-btn-ghost" href="https://docs.masonlab.one">Read the docs</a></div>
+        <div class="ml-row"><a class="ml-btn ml-btn-light" href="/open-source/">Browse all packages</a><a class="ml-btn ml-btn-ghost" href="https://docs.masonlab.one">Read the docs</a></div>
       </SectionHead>
       <div class="ml-grid ml-g3">
         {featured.map((k) => (

@@ -13,7 +13,7 @@
   },
   {
     "id": "fbr-invoicing",
-    "text": "",
+    "text": "FBR digital invoicing for Pakistan, with invoice QR codes. Preview release.",
     "platform": "net",
     "registry": "NuGet"
   },
