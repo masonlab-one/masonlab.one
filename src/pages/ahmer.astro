@@ -5,6 +5,8 @@ import SectionHead from '../components/SectionHead.astro';
 import { contact } from '../data/site';
 import type { IconName } from '../data/icons';
 
+const email = 'ahmer@masonlab.one';
+
 // The QR code on the printed business card opens this page: keep the /ahmer/ address working.
 const skills: { title: string; text: string; icon: IconName }[] = [
   { title: 'Software architecture', text: 'Microservices, clean architecture, multi-tenant SaaS, messaging, identity and permissions, mostly on .NET.', icon: 'arch' },
@@ -33,7 +35,7 @@ const work: { kind: string; title: string; text: string; href?: string; link?: s
         <div class="ml-row ml-in ml-d3 bio-actions">
           <a class="ml-btn ml-btn-primary" href="/ahmer-sohail.vcf"><Icon name="users" size={20} />Save contact</a>
           <a class="ml-btn ml-btn-ghost" href={contact.whatsapp}><Icon name="chat" size={20} />WhatsApp</a>
-          <a class="ml-btn ml-btn-ghost" href={`mailto:${contact.email}`}><Icon name="mail" size={20} />Email</a>
+          <a class="ml-btn ml-btn-ghost" href={`mailto:${email}`}><Icon name="mail" size={20} />Email</a>
         </div>
       </div>
     </div>
@@ -74,7 +76,7 @@ const work: { kind: string; title: string; text: string; href?: string; link?: s
     <div class="ml-wrap ml-stack" style="gap: 20px">
       <span class="ml-eyebrow">Contact</span>
       <h2 class="ml-h2">Tell me what you need built.</h2>
-      <p class="ml-lead">Email <a href={`mailto:${contact.email}`}>{contact.email}</a>, or message me on WhatsApp at <a href={contact.whatsapp} style="white-space: nowrap">{contact.whatsappLabel}</a>. My code is on <a href="https://github.com/ahmersohail00">GitHub</a>.</p>
+      <p class="ml-lead">Email <a href={`mailto:${email}`}>{email}</a>, or message me on WhatsApp at <a href={contact.whatsapp} style="white-space: nowrap">{contact.whatsappLabel}</a>. My code is on <a href="https://github.com/ahmersohail00">GitHub</a>.</p>
     </div>
   </section>
 </Base>
