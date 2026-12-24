@@ -17,16 +17,17 @@ const stats = [
   { n: '15+', t: 'upstream projects contributed to' },
 ];
 
-const services: { title: string; text: string; icon: IconName }[] = [
+const services: { title: string; text: string; icon: IconName; href?: string }[] = [
   { title: 'Software architecture', text: 'Clean architecture, microservices, CQRS and multi-tenant SaaS on .NET, designed to change safely for years.', icon: 'arch' },
   { title: 'Web applications', text: 'Admin portals and customer apps in Angular, React and Blazor, on fast ASP.NET Core APIs.', icon: 'web' },
   { title: 'Mobile and desktop apps', text: 'Flutter, React Native, .NET MAUI and WPF apps that share one back end with the web.', icon: 'mobile' },
   { title: 'Cloud and DevOps', text: 'Azure or your own Linux servers: Docker, CI/CD, backups, secrets and monitoring, set up and handed over.', icon: 'cloud' },
   { title: 'Data and search', text: 'MongoDB and PostgreSQL design, from schema to search, reporting and performance tuning.', icon: 'data' },
   { title: 'Pakistan-ready software', text: 'FBR digital invoicing, PKR and lakh formatting, Urdu search and right-to-left interfaces built in.', icon: 'globe' },
+  { title: 'AI features and automation', text: 'Assistants that answer from your own data, documents read into your system, and agents that respect your permissions.', icon: 'spark', href: '/services/#ai' },
+  { title: 'Software and AI consultancy', text: 'A second opinion, a review or a written plan before you commit money or months.', icon: 'book', href: '/services/#consultancy' },
+  { title: 'Help for your team', text: 'Reviews and hands-on support for your developers, architects and DevSecOps engineers.', icon: 'users', href: '/services/#teams' },
 ];
-
-const ai = { title: 'AI features and automation', text: 'Assistants that answer from your own data, documents read into your system, and agents that respect the same permissions as your users.', icon: 'spark' as IconName };
 
 const foundation = ['Sign-in and single sign-on', 'Roles and permissions', 'Organizations and multi-tenancy', 'Subscriptions and billing', 'Background jobs and messaging', 'Audit trail and soft delete', 'Light and dark themes, Urdu', 'CI/CD, backups and monitoring'];
 
@@ -104,16 +105,12 @@ const featured = [
       </SectionHead>
       <div class="ml-grid ml-g3">
         {services.map((s) => (
-          <a class="ml-card ml-card-hover ml-reveal" href="/services/" style="display: flex; flex-direction: column; gap: 14px; color: #0F172A">
+          <a class="ml-card ml-card-hover ml-reveal" href={s.href ?? '/services/'} style="display: flex; flex-direction: column; gap: 14px; color: #0F172A">
             <span class="ml-icon"><Icon name={s.icon} /></span>
             <h3 class="ml-h3">{s.title}</h3>
             <p class="ml-p">{s.text}</p>
           </a>
         ))}
-        <a class="ml-card ml-card-hover ml-reveal" href="/services/#ai" style="grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start; color: #0F172A">
-          <span class="ml-icon"><Icon name={ai.icon} /></span>
-          <div class="ml-stack" style="gap: 6px; flex: 1 1 260px"><h3 class="ml-h3">{ai.title}</h3><p class="ml-p">{ai.text}</p></div>
-        </a>
       </div>
     </div>
   </section>

@@ -27,13 +27,24 @@ const foundation: { title: string; text: string; icon: IconName }[] = [
   { title: 'CI/CD and backups', text: 'Tested, scanned deploys with a backup before every migration.', icon: 'git' },
 ];
 
+const consultancy: { title: string; text: string; icon: IconName; items: string[] }[] = [
+  { title: 'Software consultancy', icon: 'arch', text: 'An experienced second opinion before you commit money or months.', items: ['Architecture and technology choices, with the trade-offs in writing', 'Build, buy or modernize: an honest comparison', 'Review of a vendor proposal, a plan or existing code'] },
+  { title: 'AI consultancy', icon: 'spark', text: 'Find where AI pays off in your business, and where it does not.', items: ['A shortlist of use cases, ranked by value, cost and risk', 'Data privacy, permissions and running costs checked first', 'A small trial on your own data before any large project'] },
+];
+
+const teams: { title: string; text: string; icon: IconName; items: string[] }[] = [
+  { title: 'For developers', icon: 'web', text: 'Practical help on real code, in your own repository.', items: ['Code reviews and pair programming', 'Clean architecture, testing and performance', 'Working well with AI coding agents'] },
+  { title: 'For architects', icon: 'layers', text: 'A sounding board for decisions that are hard to undo.', items: ['Design reviews and decision records', 'Service boundaries, messaging and multi-tenancy', 'Migration plans for older .NET systems'] },
+  { title: 'For DevSecOps teams', icon: 'shield', text: 'Security built into delivery, not added at the end.', items: ['Pipelines with tests, dependency and secret scans', 'Vault or OpenBao, with rotating credentials', 'Backups, restore drills and server hardening'] },
+];
+
 const models = [
   { tag: 'Most common', title: 'Build a product', text: 'From idea or old system to a running product, delivered in small releases.', items: ['Discovery and written plan', 'Design, build, test, deploy', 'Handover or ongoing support'] },
   { tag: 'Short and focused', title: 'Architecture review', text: 'A clear look at an existing system and a plan to fix what slows you down.', items: ['Code, data and infrastructure review', 'Risks ranked by impact', 'Step-by-step remediation plan'] },
   { tag: 'Ongoing', title: 'Run and support', text: 'We keep your systems patched, backed up, monitored and improving.', items: ['Updates and security patches', 'Monitoring, backups and restores', 'Small features every month'] },
 ];
 ---
-<Base title="Services · MasonLab" description="Software architecture, web, mobile and desktop apps, cloud and DevOps, data and search, AI features and Pakistan-ready software, from one team." active="services">
+<Base title="Services · MasonLab" description="Software architecture, web, mobile and desktop apps, cloud and DevOps, data and search, AI features, software and AI consultancy, and support for development teams." active="services">
   <PageHero eyebrow="Services">
     <Fragment slot="title">One team for the whole system: <span class="ml-grad">design, build, ship and run</span>.</Fragment>
     <Fragment slot="lead">We work with businesses that need software they can rely on for years, not a demo. You talk directly to the architect who writes the code.</Fragment>
@@ -56,6 +67,39 @@ const models = [
           </div>
         </div>
       ))}
+    </div>
+  </section>
+
+  <section class="ml-sec ml-dark" id="consultancy" style="position: relative; overflow: hidden; scroll-margin-top: 72px">
+    <div class="ml-glow" style="background: #06B6D4; top: -260px; right: -200px; opacity: 0.18"></div>
+    <div class="ml-wrap" style="position: relative">
+      <SectionHead eyebrow="Consultancy" title="Advice first, code only if you need it." lead="You can hire us for a decision, a review or a plan, without a full project." />
+      <div class="ml-grid ml-g2">
+        {consultancy.map((c) => (
+          <div class="ml-card ml-reveal ml-stack" style="gap: 14px">
+            <span class="ml-icon"><Icon name={c.icon} /></span>
+            <h3 class="ml-h3" style="font-size: 24px">{c.title}</h3>
+            <p class="ml-p">{c.text}</p>
+            {c.items.map((i) => <Check>{i}</Check>)}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="ml-sec" id="teams" style="scroll-margin-top: 72px">
+    <div class="ml-wrap">
+      <SectionHead eyebrow="Help for your team" title="Already have developers? We make them stronger." lead="We work beside your own people and leave the knowledge with them." />
+      <div class="ml-grid ml-g3">
+        {teams.map((t) => (
+          <div class="ml-card ml-reveal ml-stack" style="gap: 14px">
+            <span class="ml-icon"><Icon name={t.icon} /></span>
+            <h3 class="ml-h3">{t.title}</h3>
+            <p class="ml-p">{t.text}</p>
+            {t.items.map((i) => <Check>{i}</Check>)}
+          </div>
+        ))}
+      </div>
     </div>
   </section>
 

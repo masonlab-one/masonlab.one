@@ -15,6 +15,8 @@ const skills: { title: string; text: string; icon: IconName }[] = [
   { title: 'Data', text: 'MongoDB and PostgreSQL design, from schema to search and performance.', icon: 'data' },
   { title: 'Cloud and DevOps', text: 'Azure and self-managed Linux servers, with tested deployments, backups and secrets kept out of the code.', icon: 'cloud' },
   { title: 'AI in business software', text: 'Assistants, document reading and agents built into a system, with permissions, logging and a person in charge.', icon: 'spark' },
+  { title: 'Software and AI consultancy', text: 'Second opinions, architecture reviews and written plans, and an honest view of where AI pays off.', icon: 'book' },
+  { title: 'Help for teams', text: 'I support developers, architects and DevSecOps engineers with reviews, pairing and secure pipelines.', icon: 'users' },
   { title: 'Open source', text: 'I build the MasonLab packages and contribute to MongoDB, .NET Aspire, Testcontainers and other projects.', icon: 'git' },
 ];
 
@@ -53,7 +55,7 @@ const work: { kind: string; title: string; text: string; href?: string; link?: s
   <section class="ml-sec">
     <div class="ml-wrap">
       <SectionHead eyebrow="What I do" title="From the first plan to production." />
-      <div class="ml-grid ml-g3 bio-skills">
+      <div class="ml-grid ml-g3">
         {skills.map((s) => (
           <div class="ml-card ml-reveal ml-stack" style="gap: 12px">
             <span class="ml-icon"><Icon name={s.icon} /></span>
@@ -107,7 +109,6 @@ const work: { kind: string; title: string; text: string; href?: string; link?: s
 </Base>
 
 <style>
-  .bio-skills > :last-child { grid-column: 1 / -1; }
   @media (max-width: 640px) {
     .bio-actions { flex-direction: column; align-items: stretch; }
   }
