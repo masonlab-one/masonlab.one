@@ -26,7 +26,7 @@ const clients: { kind: string; name: string; text: string; stack: string; href?:
 ];
 
 const aiWork: { title: string; text: string; icon: IconName }[] = [
-  { title: 'The rules live with the code', text: 'Architecture decisions and step-by-step instructions sit in each project, so an AI agent follows the same patterns we do.', icon: 'book' },
+  { title: 'A template made for AI', text: 'Our ready-made template carries its architecture decisions and step-by-step instructions, so an AI agent follows the same patterns we do.', icon: 'book' },
   { title: 'Separate review agents', text: 'Architecture, code, security, performance and test coverage each get their own review agent.', icon: 'search' },
   { title: 'Checks that run by themselves', text: 'Guards protect the core code, and AI-written code goes through the same tests and scans as any other.', icon: 'shield' },
 ];
@@ -51,7 +51,7 @@ const aiWork: { title: string; text: string; icon: IconName }[] = [
             <Check>Admin console for catalogue, tournaments and limits</Check>
             <Check>Light and dark themes, right-to-left Urdu, works offline</Check>
           </div>
-          <div class="ml-row">{['.NET', 'Angular', 'PostgreSQL', 'PWA'].map((b) => <span class="ml-badge">{b}</span>)}</div>
+          <div class="ml-row">{['.NET', 'Angular', 'PostgreSQL', 'PWA', 'Built with AI'].map((b) => <span class="ml-badge">{b}</span>)}</div>
           <div class="ml-row" style="padding-top: 4px"><a class="ml-btn ml-btn-primary" href="https://gamesclub.one">Play at gamesclub.one <span aria-hidden="true">→</span></a></div>
         </div>
       </div>
@@ -73,7 +73,7 @@ const aiWork: { title: string; text: string; icon: IconName }[] = [
           <Check>Full, compiled code examples and flow diagrams</Check>
           <Check>Search, light and dark themes, and app downloads where a package ships one</Check>
         </div>
-        <div class="ml-row">{['Astro', 'GitHub Actions', 'GitHub Pages'].map((b) => <span class="ml-badge">{b}</span>)}</div>
+        <div class="ml-row">{['Astro', 'GitHub Actions', 'GitHub Pages', 'Built with AI'].map((b) => <span class="ml-badge">{b}</span>)}</div>
         <div class="ml-row" style="padding-top: 4px"><a class="ml-btn ml-btn-primary" href="https://docs.masonlab.one">Open docs.masonlab.one <span aria-hidden="true">→</span></a></div>
       </div>
       <div class="ml-reveal"><BrowserSlider host="docs.masonlab.one" label="documentation" slides={docsSlides} /></div>
@@ -97,7 +97,7 @@ const aiWork: { title: string; text: string; icon: IconName }[] = [
 
   <section class="ml-sec ml-soft" id="ai" style="scroll-margin-top: 72px">
     <div class="ml-wrap">
-      <SectionHead eyebrow="AI in our own work" title="How we finish projects faster." lead="Our project foundation comes set up for AI coding agents such as Claude Code. They take on the routine work, often several tasks side by side, while a person owns the plan and the decisions.">
+      <SectionHead eyebrow="AI in our own work" title="How we finish projects faster." lead="Games Club, our packages, our ready-made template and the systems on this page were built with AI agents. They take on the routine work, often several tasks side by side, while a person owns the plan and the decisions.">
         <a class="ml-link" href="/services/#ai">AI for your system <span aria-hidden="true">→</span></a>
       </SectionHead>
       <div class="ml-grid ml-g3">

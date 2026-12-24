@@ -20,7 +20,7 @@ const skills: { title: string; text: string; icon: IconName }[] = [
 
 const aiSteps = [
   { n: '01', title: 'I plan', text: 'I write down the problem and the design first. AI turns the approved plan into small, ordered tasks.' },
-  { n: '02', title: 'AI builds', text: 'Coding agents write the routine parts from my own foundation and patterns, often several tasks side by side.' },
+  { n: '02', title: 'AI builds', text: 'Coding agents write the routine parts from my own ready-made template and patterns, often several tasks side by side.' },
   { n: '03', title: 'Agents review', text: 'Separate review agents check architecture, security, performance and test coverage. Automated tests and scans run too.' },
   { n: '04', title: 'I decide', text: 'I make the design decisions and decide what ships. The time saved goes into your business rules, not boilerplate.' },
 ];
@@ -28,6 +28,7 @@ const aiSteps = [
 const work: { kind: string; title: string; text: string; href?: string; link?: string }[] = [
   { kind: 'Product', title: 'Games Club', text: 'Online puzzles with a daily challenge, tournaments, leaderboards and clubs.', href: 'https://gamesclub.one', link: 'Play Games Club' },
   { kind: 'Business systems', title: 'Accounting, school admin and ERP', text: 'Vouchers, banking and audit; admissions, attendance and exams; production, inventory, purchases and sales.' },
+  { kind: 'Template', title: 'Ready-made project template', text: 'A .NET back end, an Angular web app and Flutter mobile apps with sign-in, permissions, billing and CI/CD already working, set up for AI agents.', href: '/services/#template', link: 'See what it includes' },
   { kind: 'Open source', title: 'MasonLab packages', text: 'Subscription billing, rotating credentials, Urdu and Arabic name search, FBR digital invoicing and more.', href: '/open-source/', link: 'See the packages' },
 ];
 ---
@@ -67,7 +68,7 @@ const work: { kind: string; title: string; text: string; href?: string; link?: s
   <section class="ml-sec ml-dark" id="ai" style="position: relative; overflow: hidden; scroll-margin-top: 72px">
     <div class="ml-glow" style="background: #8B5CF6; top: -260px; right: -200px; opacity: 0.22"></div>
     <div class="ml-wrap" style="position: relative">
-      <SectionHead eyebrow="How I use AI" title="One architect, a team of AI agents." lead="I use AI at every stage, so projects move much faster than when everything was written by hand." />
+      <SectionHead eyebrow="How I use AI" title="One architect, a team of AI agents." lead="Games Club, the MasonLab packages, my project template and the business systems below were built with AI. Projects move much faster than when everything was written by hand." />
       <div class="ml-grid ml-g4">
         {aiSteps.map((s) => (
           <div class="ml-card ml-reveal ml-stack" style="gap: 12px">
@@ -83,7 +84,7 @@ const work: { kind: string; title: string; text: string; href?: string; link?: s
   <section class="ml-sec ml-soft">
     <div class="ml-wrap">
       <SectionHead eyebrow="What I've built" title="Products, systems and packages." />
-      <div class="ml-grid ml-g3">
+      <div class="ml-grid ml-g2">
         {work.map((w) => (
           <div class="ml-card ml-reveal ml-stack" style="gap: 12px">
             <span class="ml-badge ml-badge-blue" style="align-self: flex-start">{w.kind}</span>

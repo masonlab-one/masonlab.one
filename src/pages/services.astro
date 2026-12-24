@@ -14,7 +14,7 @@ const services: { n: string; title: string; icon: IconName; text: string; stack:
   { n: '03', title: 'Mobile and desktop apps', icon: 'mobile', text: 'Apps that share one back end and one design with your web product.', stack: 'Flutter · React Native · .NET MAUI · WPF', items: ['Android and iOS apps from one code base', 'Windows desktop apps for offices and shop floors', 'Offline use with sync when the connection returns', 'Store release and update pipeline'] },
   { n: '04', title: 'Cloud and DevOps', icon: 'cloud', text: 'Your apps running on Azure or on your own servers, with nothing left to chance.', stack: 'Azure · Linux · Docker · Kubernetes · Caddy · GitLab CI · GitHub Actions', items: ['Staging and production environments with HTTPS', 'CI/CD: build, tests, security scans, deploy, database backup before every migration', 'Secrets in Vault or OpenBao, encrypted off-site backups', 'Firewall, private admin access and monitoring'] },
   { n: '05', title: 'Data and search', icon: 'data', text: 'Databases designed for the questions your business asks.', stack: 'MongoDB · PostgreSQL · SQL Server · Redis', items: ['Schema and index design for MongoDB and PostgreSQL', 'Search that finds Urdu and Arabic names however they were typed', 'Slow query fixes and performance tuning', 'Reporting and accounting data models'] },
-  { n: '06', title: 'AI features and automation', icon: 'spark', text: 'AI added to the system you already run, where it saves real work, with your permissions and your people in control.', stack: 'Microsoft Agent Framework · Microsoft.Extensions.AI · Model Context Protocol · Claude · OpenAI · pgvector', items: ['Assistants that answer from your own documents and data, and show their sources', 'Invoices, forms and letters read into structured data, checked by a person before saving', 'Agents that work through your APIs, limited to what each user may do', 'Test sets, activity logs and cost limits before anything goes live'] },
+  { n: '06', title: 'AI features and automation', icon: 'spark', text: 'AI added to the system you already run, where it saves real work, with your permissions and your people in control.', stack: 'Microsoft Agent Framework · Microsoft.Extensions.AI · Model Context Protocol · pgvector', items: ['Assistants that answer from your own documents and data, and show their sources', 'Invoices, forms and letters read into structured data, checked by a person before saving', 'Agents that work through your APIs, limited to what each user may do', 'Test sets, activity logs and cost limits before anything goes live'] },
   { n: '07', title: 'Pakistan-ready software', icon: 'globe', text: 'Local rules and formats handled properly, not patched on later.', stack: 'Built on our open-source FBR, globalization and search packages', items: ['FBR digital invoicing integration, sandbox to production', 'PKR amounts, lakh and crore grouping, Urdu digits', 'Urdu interfaces with correct right-to-left layout', 'Pakistani holidays, phone numbers and CNIC validation'] },
 ];
 
@@ -59,13 +59,13 @@ const models = [
     </div>
   </section>
 
-  <section class="ml-sec ml-soft">
+  <section class="ml-sec ml-soft" id="template" style="scroll-margin-top: 72px">
     <div class="ml-wrap ml-split">
       <div class="ml-stack ml-reveal" style="gap: 20px">
-        <span class="ml-eyebrow">Our foundation</span>
+        <span class="ml-eyebrow">Our ready-made template</span>
         <h2 class="ml-h2">Your project starts on day 30, not day 1.</h2>
-        <p class="ml-lead">Every project starts from our own production-tested foundation: a .NET back end, an Angular web app and Flutter mobile apps that already share sign-in, roles and permissions, multi-tenancy, billing, background jobs and CI/CD.</p>
-        <p class="ml-p">The same foundation runs our own products, so every fix and improvement reaches your project too.</p>
+        <p class="ml-lead">Every project starts from our own ready-made, production-tested template: a .NET back end, an Angular web app and Flutter mobile apps that already share sign-in, roles and permissions, multi-tenancy, billing, background jobs and CI/CD.</p>
+        <p class="ml-p">The template was built with AI and comes ready for AI agents, so new features are added faster and follow the same patterns. It also runs our own products, so every fix and improvement reaches your project too.</p>
       </div>
       <div class="ml-grid ml-g2 ml-reveal">
         {foundation.map((f) => (

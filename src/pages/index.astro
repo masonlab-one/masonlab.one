@@ -8,7 +8,7 @@ import Cta from '../components/Cta.astro';
 import { gamesClubSlides, steps, packageCount } from '../data/site';
 import type { IconName } from '../data/icons';
 
-const stack = ['C#', '.NET 10', 'ASP.NET Core', '.NET Aspire', 'EF Core', 'Angular', 'React', 'Next.js', 'Blazor', 'Flutter', 'React Native', '.NET MAUI', 'MongoDB', 'PostgreSQL', 'SQL Server', 'Redis', 'RabbitMQ', 'Azure', 'Docker', 'Kubernetes', 'GitLab CI', 'GitHub Actions', 'OpenBao', 'Claude Code'];
+const stack = ['C#', '.NET 10', 'ASP.NET Core', '.NET Aspire', 'EF Core', 'Angular', 'React', 'Next.js', 'Blazor', 'Flutter', 'React Native', '.NET MAUI', 'MongoDB', 'PostgreSQL', 'SQL Server', 'Redis', 'RabbitMQ', 'Azure', 'Docker', 'Kubernetes', 'GitLab CI', 'GitHub Actions', 'OpenBao', 'AI agents'];
 
 const stats = [
   { n: '10 years', t: 'building .NET products, since 2016' },
@@ -133,7 +133,7 @@ const featured = [
             <Check>Tournaments, events, leaderboards and clubs</Check>
             <Check>Light and dark themes, right-to-left Urdu</Check>
           </div>
-          <div class="ml-row">{['.NET', 'Angular', 'PostgreSQL', 'PWA'].map((b) => <span class="ml-badge">{b}</span>)}</div>
+          <div class="ml-row">{['.NET', 'Angular', 'PostgreSQL', 'PWA', 'Built with AI'].map((b) => <span class="ml-badge">{b}</span>)}</div>
           <div class="ml-row" style="padding-top: 4px"><a class="ml-btn ml-btn-primary" href="https://gamesclub.one">Play at gamesclub.one <span aria-hidden="true">→</span></a></div>
           <div class="ml-card" style="display: flex; gap: 16px; align-items: center; background: #F8FAFC; border-style: dashed; margin-top: 8px">
             <span class="ml-icon" style="background: #ECFCCB; color: #3F6212"><Icon name="calc" /></span>
@@ -147,9 +147,9 @@ const featured = [
   <section class="ml-sec ml-soft">
     <div class="ml-wrap ml-split">
       <div class="ml-stack ml-reveal" style="gap: 20px">
-        <span class="ml-eyebrow">Our foundation</span>
+        <span class="ml-eyebrow">Our ready-made template</span>
         <h2 class="ml-h2">Your project starts on day 30, not day 1.</h2>
-        <p class="ml-lead">Every project starts from our own production-tested foundation: a .NET back end, an Angular web app and Flutter mobile apps that already work together. Your budget goes on what makes your product different.</p>
+        <p class="ml-lead">Every project starts from our own ready-made, production-tested template: a .NET back end, an Angular web app and Flutter mobile apps that already work together. It was built with AI and comes ready for AI agents, so new features follow the same patterns. Your budget goes on what makes your product different.</p>
         <div class="ml-grid ml-g2" style="gap: 12px 24px; padding-top: 6px">
           {foundation.map((f) => <Check>{f}</Check>)}
         </div>
