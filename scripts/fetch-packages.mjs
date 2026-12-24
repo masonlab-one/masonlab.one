@@ -26,6 +26,11 @@ const overrides = {
   'test-shards': { platform: 'tools', registry: 'NuGet · Action' },
 };
 
+// Card text for repositories that have no description on GitHub.
+const fallbackText = {
+  'fbr-invoicing': 'FBR digital invoicing for Pakistan, with invoice QR codes. Preview release.',
+};
+
 async function github(path) {
   const res = await fetch(`https://api.github.com/${path}`, { headers });
   if (!res.ok) throw new Error(`${path}: HTTP ${res.status}`);
@@ -54,7 +59,7 @@ try {
     const registryTopic = topics.find((t) => registryByTopic[t]);
     packages.push({
       id: r.name,
-      text: r.description ?? '',
+      text: r.description || (fallbackText[r.name] ?? ''),
       platform: platformTopic ? platformTopic.slice('platform-'.length) : base.platform,
       registry: registryTopic ? registryByTopic[registryTopic] : base.registry,
       created: r.created_at,
