@@ -11,6 +11,12 @@ npm run build      # writes dist/
 npm run preview
 ```
 
+## Articles
+
+Each article is one Markdown file in `src/content/articles/`; the file name is its address. Add `draft: true` to its
+front matter to keep it out of the build (`npm run dev` still shows it). The repository is public, so a pushed draft is
+readable on GitHub.
+
 ## Updates and deploys
 
 `.github/workflows/site.yml` builds every pull request, and deploys every push to `main` to Hostinger over FTPS.

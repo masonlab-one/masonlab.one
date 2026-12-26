@@ -1,0 +1,57 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { articleDate, getArticles, readingMinutes, type Article } from '../../data/articles';
+
+export async function getStaticPaths() {
+  return (await getArticles()).map((article) => ({ params: { slug: article.id }, props: { article } }));
+}
+
+interface Props { article: Article }
+const { article } = Astro.props;
+const { title, description, published, topics } = article.data;
+const { Content } = await render(article);
+const url = new URL(`/articles/${article.id}/`, Astro.site).href;
+const linkedIn = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
+---
+<Base title={`${title} · MasonLab`} description={description} active="articles" published={published}>
+  <article>
+    <header class="ml-hero ml-dark">
+      <div class="ml-glow" style="background: #3B82F6; top: -260px; right: -160px"></div>
+      <div class="ml-wrap ml-article-width ml-stack" style="padding-block: clamp(48px, 7vw, 88px); gap: 22px">
+        <a class="ml-link" href="/articles/" style="color: #93B4F8">All articles</a>
+        <h1 class="ml-h1" style="font-size: clamp(32px, 4.6vw, 52px); line-height: 1.1">{title}</h1>
+        <div class="ml-row" style="gap: 8px">{topics.map((t) => <span class="ml-badge">{t}</span>)}</div>
+        <div class="ml-row" style="gap: 12px; flex-wrap: nowrap">
+          <img src="/img/ahmer-sohail.jpg" alt="" width="48" height="48" style="border-radius: 50%; object-fit: cover; width: 48px; height: 48px" />
+          <div style="line-height: 1.45"><a href="/ahmer/" style="color: #fff; font-weight: 700">Ahmer Sohail</a><br /><span style="font-size: 14px; color: #94A3B8"><time datetime={published.toISOString().slice(0, 10)}>{articleDate(published)}</time> · {readingMinutes(article.body)} min read</span></div>
+        </div>
+      </div>
+    </header>
+    <div class="ml-wrap ml-article-width ml-prose"><Content /></div>
+    <footer class="ml-wrap ml-article-width">
+      <div class="ml-share">
+        <strong>Share this article</strong>
+        <div class="ml-row" style="gap: 10px">
+          <button class="ml-btn ml-btn-primary" type="button" data-copy-link={url}>Copy link</button>
+          <a class="ml-btn ml-btn-ghost" href={linkedIn} target="_blank" rel="noopener">Share on LinkedIn</a>
+        </div>
+      </div>
+    </footer>
+  </article>
+</Base>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-link]').forEach((button) => {
+    const label = button.textContent;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copyLink!);
+        button.textContent = 'Link copied';
+      } catch {
+        button.textContent = 'Copy failed';
+      }
+      window.setTimeout(() => { button.textContent = label; }, 2000);
+    });
+  });
+</script>

@@ -5,8 +5,12 @@ import Check from '../components/Check.astro';
 import SectionHead from '../components/SectionHead.astro';
 import BrowserSlider from '../components/BrowserSlider.astro';
 import Cta from '../components/Cta.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import { getArticles } from '../data/articles';
 import { gamesClubSlides, steps, packageCount } from '../data/site';
 import type { IconName } from '../data/icons';
+
+const latest = (await getArticles()).slice(0, 2);
 
 const stack = ['C#', '.NET 10', 'ASP.NET Core', '.NET Aspire', 'EF Core', 'Angular', 'React', 'Next.js', 'Blazor', 'Flutter', 'React Native', '.NET MAUI', 'MongoDB', 'PostgreSQL', 'SQL Server', 'Redis', 'RabbitMQ', 'Azure', 'Docker', 'Kubernetes', 'GitLab CI', 'GitHub Actions', 'OpenBao', 'AI agents'];
 
@@ -193,6 +197,17 @@ const featured = [
       </div>
     </div>
   </section>
+
+  {latest.length > 0 && (
+    <section class="ml-sec ml-soft">
+      <div class="ml-wrap">
+        <SectionHead eyebrow="Articles" title="From the workshop.">
+          <a class="ml-link" href="/articles/">All articles <span aria-hidden="true">→</span></a>
+        </SectionHead>
+        <div class="ml-grid ml-g2">{latest.map((article) => <ArticleCard article={article} />)}</div>
+      </div>
+    </section>
+  )}
 
   <Cta title="Have a system to build, fix or move to the cloud?" lead="Tell us what it has to do and what it runs on today. We reply with what we would build first and why." />
 </Base>
