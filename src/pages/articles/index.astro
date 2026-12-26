@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { getArticles } from '../../data/articles';
+
+const articles = await getArticles();
+---
+<Base title="Articles · MasonLab" description="Practical articles from MasonLab on .NET, billing, architecture and running software in production." active="articles">
+  <PageHero eyebrow="Articles">
+    <Fragment slot="title">Problems we met, and <span class="ml-grad">how to fix them</span>.</Fragment>
+    <Fragment slot="lead">Short, practical articles on .NET, billing, architecture and running software in production.</Fragment>
+  </PageHero>
+  <section class="ml-sec">
+    <div class="ml-wrap ml-grid ml-g2">
+      {articles.map((article) => <ArticleCard article={article} />)}
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,12 @@
+---
+import { articleDate, readingMinutes, type Article } from '../data/articles';
+interface Props { article: Article }
+const { article } = Astro.props;
+const { title, description, published, topics } = article.data;
+---
+<a class="ml-card ml-card-hover ml-article-card" href={`/articles/${article.id}/`}>
+  <span class="ml-small"><time datetime={published.toISOString().slice(0, 10)}>{articleDate(published)}</time> · {readingMinutes(article.body)} min read</span>
+  <h3 class="ml-h3">{title}</h3>
+  <p class="ml-p">{description}</p>
+  <div class="ml-row" style="gap: 8px">{topics.map((t) => <span class="ml-badge">{t}</span>)}</div>
+</a>
